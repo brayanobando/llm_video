@@ -7,13 +7,19 @@ afinado con preguntas y respuestas (SFT)** y un **chat en el navegador** hecho c
 Todo el proceso (datos, tokenizer, Transformer, entrenamiento, evaluación, afinado y chat) está en este repositorio,
 y los modelos ya entrenados vienen incluidos: puedes **descargar, instalar y conversar** sin entrenar nada.
 
-## 🎬 Video del proyecto
+## 🎬 Videos del proyecto
 
-[![Ver el video en YouTube](https://img.shields.io/badge/YouTube-Ver%20el%20video-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/wbKedkeBdBo)
+[![Parte 1 en YouTube](https://img.shields.io/badge/YouTube-Parte%201-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/wbKedkeBdBo)
+[![Parte 2 en YouTube](https://img.shields.io/badge/YouTube-Parte%202-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/KVmzaYk_X1w)
 
-**«Creando un LLM desde cero — Universidad del Putumayo»** ▶️ <https://youtu.be/wbKedkeBdBo>
+**«Creando un LLM desde cero — Universidad del Putumayo»**
 
-En el video se construye este LLM paso a paso, desde la carpeta vacía hasta el chat.
+| Parte | Enlace |
+|---|---|
+| ▶️ Parte 1 | <https://youtu.be/wbKedkeBdBo> |
+| ▶️ Parte 2 | <https://youtu.be/KVmzaYk_X1w> |
+
+En los videos se construye este LLM paso a paso, desde la carpeta vacía hasta el chat.
 
 ## 🤗 Modelo en Hugging Face
 
@@ -399,6 +405,6 @@ entrenamiento.
   se comparte bajo la misma licencia.
 - **Herramientas:** [PyTorch](https://pytorch.org/), [Hugging Face Tokenizers](https://github.com/huggingface/tokenizers),
   [safetensors](https://github.com/huggingface/safetensors), [Streamlit](https://streamlit.io/), NumPy y Matplotlib.
-- **Video:** <https://youtu.be/wbKedkeBdBo>
+- **Videos:** parte 1 <https://youtu.be/wbKedkeBdBo> · parte 2 <https://youtu.be/KVmzaYk_X1w>
 
 Proyecto académico de Inteligencia Artificial, Ingeniería de Sistemas, por **Brayan Obando** ([brayanobando](https://github.com/brayanobando)).
