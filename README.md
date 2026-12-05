@@ -9,9 +9,11 @@ y los modelos ya entrenados vienen incluidos: puedes **descargar, instalar y con
 
 ## 🎬 Video del proyecto
 
-[![Ver el video en YouTube](https://img.youtube.com/vi/wbKedkeBdBo/hqdefault.jpg)](https://youtu.be/wbKedkeBdBo)
+[![Ver el video en YouTube](https://img.shields.io/badge/YouTube-Ver%20el%20video-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/wbKedkeBdBo)
 
-▶️ **https://youtu.be/wbKedkeBdBo**: en el video se construye este LLM paso a paso, desde la carpeta vacía hasta el chat.
+**«Creando un LLM desde cero — Universidad del Putumayo»** ▶️ <https://youtu.be/wbKedkeBdBo>
+
+En el video se construye este LLM paso a paso, desde la carpeta vacía hasta el chat.
 
 ---
 
