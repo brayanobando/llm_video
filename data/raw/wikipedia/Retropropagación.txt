@@ -1,0 +1,149 @@
+En aprendizaje de máquina, la retropropagación o propagación hacia atrás de errores (del inglés backpropagation) es un algoritmo de aprendizaje supervisado utilizado para entrenar redes neuronales prealimentadas. Dado que es un método de cálculo del gradiente el algoritmo generalmente se puede usar en otros tipos de redes neuronales artificiales y en general para funciones.​
+El método emplea un ciclo de propagación–adaptación de dos fases, en resumen permite que la información del costo fluya hacia atrás a través de la red para calcular el gradiente.​ Una vez que se ha aplicado un patrón a la entrada de la red como estímulo, este se propaga desde la primera capa a través de las capas siguientes de la red, hasta generar una salida. La señal de salida se compara con la salida deseada y se calcula una señal de error para cada una de las salidas. Las salidas de error entonces se propagan hacia atrás, partiendo de la capa de salida, hacia todas las neuronas de la capa oculta que contribuyen directamente a la salida. Sin embargo las neuronas de la capa oculta solo reciben una fracción de la señal total del error, basándose aproximadamente en la contribución relativa que haya aportado cada neurona a la salida original. Este proceso se repite, capa por capa, hasta que todas las neuronas de la red hayan recibido una señal de error que describa su contribución relativa al error total.
+La importancia de este proceso consiste en que, a medida que se entrena la red, las neuronas de las capas intermedias se organizan a sí mismas de tal modo que las distintas neuronas aprenden a reconocer distintas características del espacio total de entrada. Después del entrenamiento, cuando se les presente un patrón arbitrario de entrada que contenga ruido o que esté incompleto, las neuronas de la capa oculta de la red responderán con una salida activa si la nueva entrada contiene un patrón que se asemeje a aquella característica que las neuronas individuales hayan aprendido a reconocer durante su entrenamiento.
+
+
+== Estructura del perceptrón ==
+
+El perceptrón es un modelo matemático de la neurona, busca imitar el proceso de una neurona biológica.  
+Sean los xi las entradas (por las dendritas) a la neurona. Estas sufren un efecto multiplicador wi por la comunicación de las mismas al núcleo de la neurona, donde se sumaran mediante:
+n=∑i=1i=q(wi∗xi+bi)
+Y luego pasa por la función de activación:
+a=f(n)=f(∑i=0i=q(pi∗wi+bi))
+
+
+== Perceptrón multicapa ==
+
+Un Perceptrón multicapa es una red neuronal artificial con alimentación (propagación) hacia delante, compuesta de varias capas de neuronas entre la entrada y la salida de la misma. Esta red permite establecer regiones de decisión mucho más complejas que las de dos semiplanos, como lo hace el Perceptrón de un solo nivel. Las capacidades del Perceptrón multicapa con dos y tres capas y con una única neurona en la capa de salida se muestran en la siguiente figura:
+
+Perceptrón simple, activándose su salida para los patrones de un lado del hiperplano, si el valor de los pesos de las conexiones entre las neuronas de la segunda capa y una neurona del nivel de salida son todos igual a 1, y la función de salida es de tipo hardlim, la salida de la red se activará sólo si las salidas de todos los nodos de la segunda capa están activos, esto equivale a ejecutar la función lógica AND en el nodo de salida, resultando una región de decisión intersección de todos los semiplanos formados en el nivel anterior. La región de decisión resultante de la intersección será una región convexa con un número de lados a lo sumo igual al número de neuronas de la segunda capa. A partir de este análisis surge el interrogante respecto a los criterios de selección para las neuronas de las capas ocultas de una red multicapa, este número en general debe ser lo suficientemente grande como para que se forme una región compleja que pueda resolver el problema, sin embargo no debe ser muy grande pues la estimación de los pesos puede ser no confiable para el conjunto de los patrones de entrada disponibles. Hasta el momento no hay un criterio establecido para determinar la configuración de la red y esto depende más bien de la experiencia del diseñador.
+
+
+== Estructura de la Red ==
+
+Puede notarse que esta red de tres capas equivale a tener tres redes tipo Perceptrón en cascada; la salida de la primera red, es la entrada a la segunda y la salida de la segunda red es la entrada a la tercera. Cada capa puede tener diferente número de neuronas, e incluso distinta función de transferencia.
+
+
+== Regla de aprendizaje ==
+La red retropropagada trabaja bajo aprendizaje supervisado y por tanto necesita un conjunto de entrenamiento que le describa cada salida y su valor de salida esperado de la siguiente forma:
+(p1,t1),(p2,t2),...,(pq,tq)(1)
+Donde pq  es una entrada a la red y tq es la correspondiente salida deseada para el patrón q-ésimo. El algoritmo debe ajustar los parámetros de la red para minimizar el error cuadrático medio.
+Es importante recalcar que no existe una técnica para determinar el número de capas ocultas, ni el número de neuronas que debe contener cada una de ellas para un problema específico, esta elección es determinada por la experiencia del diseñador, el cual debe cumplir con las limitaciones de tipo computacional.
+Cada patrón de entrenamiento se propaga a través de la red y sus parámetros para producir una respuesta en la capa de salida, la cual se compara con los patrones objetivo o salidas deseadas para calcular el error en el aprendizaje, este error marca el camino más adecuado para la actualización de los pesos y ganancias que al final del entrenamiento producirán una respuesta satisfactoria a todos los patrones de entrenamiento, esto se logra minimizando el error cuadrático medio en cada iteración del proceso de aprendizaje.
+
+ q: Número de componentes del vector de entrada.
+ m: Número de neuronas de la capa oculta.
+ l: Número de neuronas de la capa de salida.
+
+Para iniciar el entrenamiento se le presenta a la red un patrón de entrenamiento, el cual tiene q componentes como se describe en la ecuación (2):
+p=[p1p2..pi..pq](2) 
+Cuando se le presenta a la red un patrón de entrenamiento, este se propaga a través de las conexiones existentes produciendo una entrada neta n en cada una las neuronas de la siguiente capa, la entrada neta a la neurona j de la siguiente capa debido a la presencia de un patrón de entrenamiento en la entrada está dada por la ecuación (3), nótese que la entrada neta es el valor justo antes de pasar por la función de transferencia:
+nj0=∑i=1q(wji0∗pi)+bj0(3)
+
+ wji0:Peso que une la componente i de la entrada con la neurona j de la capa oculta.
+ pi:Componente i del vector p que contiene el patrón de entrenamiento de q componentes.
+ bj0:Ganancia de la neurona j de la capa oculta.
+
+Donde el 0 representa la capa oculta a la que pertenece cada parámetro. 
+Cada una de las neuronas de la capa oculta tiene como salida aj0, dada por:
+aj0=f0(∑i=1q(wji0∗pi)+bj0)(4)
+f0: Función de transferencia de las neuronas de la capa oculta.
+Las salidas aj0 de las neuronas de la capa oculta (de m componentes) son las entradas a los pesos de conexión de la capa de salida, este comportamiento está descrito por:
+
+nks=∑j=1m(wkjs∗aj0)+bks(5)
+
+ wkjs: Peso que une la neurona j de la capa oculta con la neurona k de la capa de salida, la cual cuenta con l neuronas.
+ aj0: Salida de la neurona j de la capa oculta, la cual cuenta con m neuronas.
+ bks: Ganancia de la neurona k de la capa de salida.
+ nks: Entrada neta a la neurona k de la capa de salida.
+
+La red produce una salida final:
+aks=fs(nks)(6)
+fs: Función de transferencia de las neuronas de la capa de salida.
+La salida de la red de cada neurona aks se compara con la salida deseada tk para calcular el error en cada unidad:
+δk=(tk−aks)
+El error debido a cada patrón p propagado está dado por:
+ep2=1/2∑k=1l(δk2)
+ep2: Error cuadrático medio para cada patrón de entrada p.
+δk: Error en la neurona k de la capa de salida con l neuronas.
+Este proceso se repite para el número total de patrones de entrenamiento (r), para un proceso de aprendizaje exitoso el objetivo del algoritmo es actualizar todos los pesos y ganancias de la red minimizando el error cuadrático medio total descrito en:
+e2=∑p=1r(ep2)
+e2: Error total en el proceso de aprendizaje en una iteración después de haber presentado a la red los r patrones de entrenamiento.
+El error que genera una red neuronal en función de sus pesos, genera un espacio de n dimensiones, donde n es el número de pesos de conexión de la red, al evaluar el gradiente del error en un punto de esta superficie se obtendrá la dirección en la cual la función del error tendrá un mayor crecimiento, como el objetivo del proceso de aprendizaje es minimizar el error debe tomarse la dirección negativa del gradiente para obtener el mayor decremento del error y de esta forma su minimización, condición requerida para realizar la actualización de la matriz de pesos en el algoritmo Backpropagation:
+
+
+== Minimización del error ==
+Los algoritmos en Aprendizaje Automático pueden ser clasificados en dos categorías: supervisados y no supervisados. Los algoritmos en aprendizaje supervisado son usados para construir "modelos" que generalmente predicen ciertos valores deseados. Para ello, los algoritmos supervisados requieren que se especifiquen los valores de salida (output) u objetivo (target) que se asocian a ciertos valores de entrada (input). Ejemplos de objetivos pueden ser valores que indican éxito/fallo, venta/no-venta, pérdida/ganancia, o bien ciertos atributos multi-clase como cierta gama de colores o las letras del alfabeto. El conocer los valores de salida deseados permite determinar la calidad de la aproximación del modelo obtenido por el algoritmo.
+
+La especificación de los valores entrada/salida se realiza con un conjunto consistente en pares de vectores con entradas reales de la forma (𝒙,𝒕), conocido como conjunto de entrenamiento o conjunto de ejemplos, donde (𝒙) serán nuestros parámetros de entrada y (𝒕) los de salida de la red. Los algoritmos de aprendizaje generalmente calculan los parámetros 𝑾 de una función N(𝒙;𝑾) que permiten aproximar los valores de salida en el conjunto de entrenamiento.
+
+Si (𝒙(q),𝒕(q)), q=1,…,p, son los elementos del conjunto de entrenamiento, la calidad de la aproximación en el ejemplo q se puede medir a través del error cuadrático:
+E(𝒙(q);𝑾)=‖N(𝒙(q);𝑾)−𝒕(q)‖2,
+donde ‖⋅‖ es la norma euclidiana. 
+El error total es la suma de los errores de los ejemplos:
+E(𝑾)=∑q=1pE(𝒙(q);𝑾).
+
+Un método general para minimizar el error es el actualizar los parámetros de manera iterativa. El valor nuevo de los parámetros se calcula al sumar un incremento Δ𝑾 al valor actual:
+𝑾:=𝑾+Δ𝑾
+El algoritmo se detiene cuando 𝑾 converge o bien cuando el error alcanza un mínimo valor deseado.
+Si la función N(𝒙;𝑾) usada para aproximar los valores de salida es diferenciable respecto a los parámetros 𝑾, podemos usar como algoritmo de aprendizaje el método de gradiente descendiente. En este caso, el incremento de los parámetros se expresa como
+Δ𝑾=−γ∂E(𝑾)∂𝑾,
+donde 0<γ<1 es un parámetro conocido como factor de aprendizaje.
+
+Antes de continuar introduciremos un poco de notación. Definimos 𝒗¯=(v1,…,vn,1)T como el vector extendido del vector 𝒗=(v1,…,vn)T.
+El par (𝒙,𝒕) representará a un elemento del conjunto de entrenamiento y una relación de entrada-salida, a menos que se indique otra cosa.
+
+
+== Red neuronal con una capa oculta ==
+La función la usaremos para aproximar los valores de salida de una red neuronal artificial con una capa oculta. La red está constituida por una capa de entrada (input layer), una capa oculta (hidden layer) y una capa de salida (output layer), tal como se ilustra con la siguiente figura:
+
+Los elementos que constituyen la red neuronal son los siguientes:
+
+s es una función de valores reales, conocida como la función de transferencia.
+𝒐¯(0) es la capa de entrada, considerado como el vector extendido del ejemplo 𝒐(0)=𝒙=(x1,…,xn)T.
+𝒐¯(1) es la capa oculta, el vector extendido de 𝒐(1)=(o1(1),…,ok(1))T.
+𝒐(2)=(o1,…,om)T es la capa de salida, considerado como el vector que aproxima al valor deseado 𝒕=(t1,…,tm)T.
+𝑾(1) es una matriz de tamaño (n+1)×k cuyos valores Wij(1) son los pesos de la conexión entre las unidades o¯i(0) y oj(1).
+𝑾(2) es una matriz de tamaño (k+1)×m cuyos valores Wij(2) son los pesos de la conexión entre las unidades o¯i(1) y oj(2).
+De estos elementos, únicamente las matrices 𝑾(l) son consideradas como los parámetros de la red, ya que los valores 𝒐¯(l) son el resultado de cálculos que dependen de las matrices de pesos, del valor de entrada 𝒙¯ y de la función de transferencia s. 
+
+La función de transferencia s que consideraremos en nuestro algoritmo es conocida como función sigmoidal, y está definida como 
+s(u)=11+exp⁡(−u) 
+esta función además de ser diferenciable, tiene la particularidad de que su derivada se puede expresar en términos de sí misma:
+ds(u)du=s(u)(1−s(u)).
+esto nos servirá para simplificar los cálculos en el algoritmo de aprendizaje aquí descrito.
+
+
+== Descripción del algoritmo ==
+A grandes rasgos:
+
+Calcular la salida de la red 𝒐(2) a partir de uno de los conjuntos de valores de prueba x.
+Comparar con la salida correcta t y calcular el error según la fórmula:
+E(𝒙;𝑾(1),𝑾(2))=12∑i=1m(ti−oi(2))2.
+Calcular las derivadas parciales del error con respecto a los pesos 𝑾(2) que unen a la última capa oculta con la de salida.
+Calcular las derivadas parciales del error con respecto a los pesos 𝑾(1) que unen la capa de entrada con la oculta.
+Ajustar los pesos de cada neurona para reducir el error.
+Repetir el proceso varias veces por cada par de entradas-salidas de prueba.
+O = Xj*F(netj)
+
+
+== Véase también ==
+Red de estado de eco
+
+
+== Notas ==
+
+
+== Referencias ==
+
+
+== Bibliografía ==
+D. Michie, D.J. Spiegelhalter, C.C. Taylor (eds). Machine Learning, Neural and Statistical Classification, 1994. [1]
+R. Rojas. Neural Networks: A Systematic Introduction, Springer, 1996.ISBN 3-540-60505-3.
+
+
+== Enlaces externos ==
+Implementación del algoritmo en C#
+Implementación del algoritmo en Ruby
+Implementación del algoritmo en C
+Explicación gráfica del algoritmo (en inglés)

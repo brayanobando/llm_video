@@ -1,0 +1,48 @@
+{
+  "checkpoints\\best.pt": {
+    "train": {
+      "loss": 3.7031,
+      "perplexity": 40.57,
+      "acierto_top1": 30.18,
+      "acierto_top5": 53.92,
+      "tokens": 467456
+    },
+    "valid": {
+      "loss": 5.1513,
+      "perplexity": 172.65,
+      "acierto_top1": 19.55,
+      "acierto_top5": 39.65,
+      "tokens": 25856
+    },
+    "test": {
+      "loss": 5.0781,
+      "perplexity": 160.47,
+      "acierto_top1": 19.83,
+      "acierto_top5": 39.73,
+      "tokens": 25856
+    }
+  },
+  "checkpoints\\last.pt": {
+    "train": {
+      "loss": 3.2009,
+      "perplexity": 24.55,
+      "acierto_top1": 36.76,
+      "acierto_top5": 61.07,
+      "tokens": 467456
+    },
+    "valid": {
+      "loss": 5.2285,
+      "perplexity": 186.52,
+      "acierto_top1": 19.39,
+      "acierto_top5": 39.54,
+      "tokens": 25856
+    },
+    "test": {
+      "loss": 5.1398,
+      "perplexity": 170.68,
+      "acierto_top1": 19.73,
+      "acierto_top5": 39.79,
+      "tokens": 25856
+    }
+  }
+}

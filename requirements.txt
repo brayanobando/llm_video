@@ -1,0 +1,11 @@
+# PyTorch se instala aparte, según si hay GPU o no:
+#   GPU NVIDIA: pip install torch --index-url https://download.pytorch.org/whl/cu126
+#   Solo CPU:   pip install torch --index-url https://download.pytorch.org/whl/cpu
+numpy          # guardar el texto convertido en números
+tqdm           # barras de progreso
+tokenizers     # crear el vocabulario (tokenizer BPE)
+sentencepiece  # tokenizer alternativo
+safetensors    # guardar los pesos del modelo
+matplotlib     # dibujar las curvas de entrenamiento
+pyyaml         # leer la configuración del modelo
+streamlit      # chat en el navegador

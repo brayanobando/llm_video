@@ -1,0 +1,75 @@
+En el campo del aprendizaje automático, el perceptrón, es un algoritmo para el aprendizaje supervisado de clasificadores binarios. Un clasificador binario es una función que puede decidir si una entrada, representada por un vector de números, pertenece o no a una clase específica.
+El perceptrón es un tipo de clasificador lineal, es decir, un algoritmo capaz de generar un criterio para seleccionar un subconjunto de elementos a partir de un conjunto de elementos más grande.
+El perceptrón puede utilizarse con otros tipos de perceptrones o de neurona artificial, para formar una  red neuronal artificial más compleja.
+El concepto de perceptrón fue introducido por Frank Rosenblatt en 1958.​
+
+
+== Definición ==
+El modelo biológico más simple de un perceptrón es una neurona y viceversa. Es decir, el modelo matemático más simple de una neurona es un perceptrón. La neurona es una célula especializada y caracterizada por poseer una cantidad indefinida de canales de entrada llamados dendritas y un canal de salida llamado axón. Las dendritas operan como sensores que recogen información de la región donde se hallan y la derivan hacia el cuerpo de la neurona que reacciona mediante una sinapsis que envía una respuesta hacia el cerebro.​
+Una neurona sola y aislada carece de razón de ser. Su labor especializada se torna valiosa en la medida en que se asocia a otras neuronas, formando una red. Normalmente, el axón de una neurona entrega su información como «señal de entrada» a una dendrita de otra neurona y así sucesivamente. El perceptrón que capta la señal en adelante se extiende formando una red de neuronas, sean éstas biológicas o de sustrato semiconductor (compuertas lógicas).
+El perceptrón usa una matriz para representar las redes neuronales y es un discriminador terciario que traza su entrada x (un vector binario) a un único valor de salida f(x) (un solo valor binario) a través de dicha matriz. 
+f(x)={1si w⋅x−u>00en otro caso 
+Donde w es un vector de pesos reales y w⋅x es el producto escalar (que computa una suma ponderada). u es el 'umbral', el cual representa el grado de inhibición de la neurona, es un término constante que no depende del valor que tome la entrada. 
+El valor de f(x) (0 o 1) se usa para clasificar x como un caso positivo o un caso negativo, en el caso de un problema de clasificación binario. El umbral puede entenderse como una manera de compensar la función de activación, o una forma de fijar un nivel mínimo de actividad a la neurona para considerarse como activa. La suma ponderada de las entradas debe producir un valor mayor que u para cambiar la neurona de estado 0 a 1. ​
+La limitación de este algoritmo es que si dibujamos en un gráfico estos elementos, se deben poder separar con un hiperplano únicamente los elementos «deseados»  discriminándolos (separándolos) de los «no deseados».
+
+
+== Aprendizaje ==
+En el perceptrón, existen dos tipos de aprendizaje, el primero utiliza una tasa de aprendizaje mientras que el segundo no la utiliza. Esta tasa de aprendizaje amortigua el cambio de los valores de los pesos.​
+El algoritmo de aprendizaje es el mismo para todas las neuronas, todo lo que sigue se aplica a una sola neurona en el aislamiento. Se definen algunas variables primero: 
+
+x(j) denota el elemento en la posición j en el vector de la entrada
+w(j) el elemento en la posición j en el vector de peso
+y denota la salida de la neurona
+δ denota la salida esperada
+α es una constante tal que 0<α<1
+Los dos tipos de aprendizaje difieren en este paso. Para el primer tipo de aprendizaje, utilizando tasa de aprendizaje, utilizaremos la siguiente regla de actualización de los pesos:
+
+w(j)′=w(j)+α(δ−y)x(j)
+Para el segundo tipo de aprendizaje, sin utilizar tasa de aprendizaje, la regla de actualización de los pesos será la siguiente:
+
+w(j)′=w(j)+(δ−y)x(j)
+Por lo cual, el aprendizaje es modelado como la actualización del vector de peso después de cada iteración, lo cual sólo tendrá lugar si la salida y difiere de la salida deseada δ. Para considerar una neurona al interactuar en múltiples iteraciones debemos definir algunas variables más:
+
+xi denota el vector de entrada para la iteración i
+wi denota el vector de peso para la iteración i
+yi denota la salida para la iteración i
+Dm={(x1,y1),…,(xm,ym)} denota un periodo de aprendizaje de m iteraciones
+En cada iteración el vector de peso es actualizado como sigue:
+
+Para cada pareja ordenada (x,y) en Dm={(x1,y1),…,(xm,ym)}
+Pasar (xi,yi,wi) a la regla de actualización w(j)′=w(j)+α(δ−y)x(j)
+El periodo de aprendizaje Dm se dice que es separable linealmente si existe un valor positivo γ y un vector de peso w tal que:
+yi⋅(⟨w,xi⟩+u)>γ para todos los i.
+Novikoff (1962) probó que el algoritmo de aprendizaje converge después de un número finito de iteraciones si los datos son separables linealmente y el número de errores está limitado a:
+(2Rγ)2.
+Sin embargo si los datos no son separables linealmente, la línea de algoritmo anterior no se garantiza que converja.
+
+
+== Ejemplo ==
+Considere las funciones AND y OR. Estas funciones son linealmente separables y por lo tanto pueden ser aprendidas por un perceptrón.
+
+La función XOR no puede ser aprendida por un único perceptrón puesto que requiere al menos de dos líneas para separar las clases (0 y 1). Debe utilizarse al menos una capa adicional de perceptrones para permitir su aprendizaje.
+
+Un perceptrón aprende a realizar la función binaria NAND con entradas x1 y x2.
+
+Entradas: x0, x1, x2, donde x0 se mantiene constante en 1.
+Umbral (t): 0.5
+Bias (b): 0
+Tasa de aprendizaje (r): 0.1
+Conjunto de formación, que consiste en cuatro muestras: {((1,0,0),1),((1,0,1),1),((1,1,0),1),((1,1,1),0)}
+En lo que sigue, los pesos finales de una iteración se convierten en los pesos iniciales de la siguiente. Cada ciclo sobre todas las muestras en el conjunto de formación está marcado con líneas gruesas.
+
+Este ejemplo se puede implementar en Python con el siguiente código.
+
+
+== Véase también ==
+Perceptrón multicapa
+
+
+== Referencias ==
+
+
+== Enlaces externos ==
+Implementación en MATLAB
+Explicación Geométrica del Perceptron y código de ejemplo en Java

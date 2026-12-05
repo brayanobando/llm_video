@@ -1,0 +1,862 @@
+En matemáticas, electrónica digital e informática, el álgebra de Boole, también llamada álgebra booleana, es una estructura algebraica que esquematiza operaciones lógicas.
+
+El álgebra booleana fue introducida por George Boole en su primer libro The Mathematical Analysis of Logic (1847)​ y expuesta más detalladamente en su An Investigation of the Laws of Thought (1854). Según Edward Vermilye Huntington, el término Boolean algebra fue sugerido por primera vez por Henry M. Sheffer en 1913, aunque Charles Sanders Peirce dio el título A Boolian Algebra with One Constant al primer capítulo de su The Simplest Mathematics en 1880.
+El álgebra de Boole ha sido fundamental en el desarrollo de la electrónica digital y está incluida en todos los lenguajes de programación modernos.​​ También se utiliza en teoría de conjuntos y la lógica.
+El álgebra booleana es una rama del álgebra. Se diferencia del álgebra elemental en dos aspectos. Primero, los valores de las variables son los valores de verdad: verdadero y falso, normalmente denotados por 1 y 0, mientras que en álgebra elemental los valores de las variables son números. En segundo lugar, el álgebra booleana utiliza operadores lógicos como la conjunción (y), denotada como ∧, la disyunción (o), denotada como ∨, y la negación (no), denotada como ¬. El álgebra elemental, por otro lado, utiliza operadores aritméticos como la suma, la multiplicación, la resta y la división. Por tanto, el álgebra de Boole es una modalidad formal de describir operaciones lógicas de la misma manera que el álgebra elemental describe operaciones numéricas.
+
+
+== Historia ==
+
+Se denomina así en honor a George Boole (1815-1864), matemático inglés autodidacta que fue el primero en definirla como parte de un sistema lógico,​ inicialmente en un pequeño folleto de 1847, The Mathematical Analysis of Logic,​ publicado en respuesta a una controversia en curso entre Augustus De Morgan y sir William Rowan Hamilton. El álgebra de Boole fue un intento de utilizar las técnicas algebraicas para tratar expresiones de la lógica proposicional. Más tarde fue extendido como un libro más importante: An Investigation of the Laws of Thought on Which are Founded the Mathematical Theories of Logic and Probabilities (también conocido como An Investigation of the Laws of Thought ​ o simplemente The Laws of Thought​), publicado en 1854.
+.
+
+ 
+
+En la actualidad, el álgebra de Boole se aplica de forma generalizada en el ámbito del diseño electrónico. Claude Shannon fue el primero en aplicarla en el diseño de circuitos de conmutación eléctrica biestables, en 1948.​​ Esta lógica se puede aplicar a dos campos:
+
+Al análisis, porque es una forma concreta de describir cómo funcionan los circuitos.
+Al diseño, ya que teniendo una función se aplica dicha álgebra para poder desarrollar una implementación de la función.
+
+
+== Definición ==
+
+Dado un conjunto 𝔅 en el que se han definido dos leyes de composición interna: suma lógica y producto lógico ⊕,⊙. La estructura (𝔅,⊕,⊙)es un álgebra de Boole si y solo si (𝔅,⊕,⊙) es un Retículo distributivo​ y complementario, esto es:
+
+⊙ es distributiva respecto a ⊕:
+a⊙(b⊕c)=(a⊙b)⊕(a⊙c)
+⊕ es distributiva respecto a ⊙
+a⊕(b⊙c)=(a⊕b)⊙(a⊕c)
+Basándose en esta definición se determina lo siguiente.
+
+
+== Principios ==
+Dado un conjunto: 𝔅 formado cuando menos por los elementos: ∅,U en el que se ha definido:
+
+Una operación unaria interna, que llamaremos complemento:
+∼:𝔅→𝔅a→b=∼a
+En esta operación definimos una aplicación que, a cada elemento a de 𝔅, le asigna un b de 𝔅.
+∀a∈𝔅:∃!b∈𝔅/b=∼a
+Para todo elemento a en 𝔅, se cumple que existe un único b en 𝔅, tal que b es el complemento de a.
+La operación binaria interna, que llamaremos suma:
+⊕:𝔅×𝔅→𝔅(a,b)→c=a⊕b
+por la que definimos una aplicación que, a cada par ordenado (a, b) de 𝔅×𝔅, le asigna un c de 𝔅.
+∀(a,b)∈𝔅×𝔅:∃!c∈𝔅/c=a⊕b
+Para todo par ordenado (a, b) en 𝔅×𝔅, se cumple que existe un único c en 𝔅, tal que c es el resultado de sumar a con b.
+La operación binaria interna, que llamaremos producto:
+⊙:𝔅×𝔅→𝔅(a,b)→c=a⊙b
+Con lo que definimos una aplicación que, a cada par ordenado (a, b) de 𝔅×𝔅, le asigna un c de 𝔅.
+∀(a,b)∈𝔅×𝔅:∃!c∈𝔅/c=a⊙b
+Para todo par ordenado (a, b) en 𝔅×𝔅, se cumple que existe un único c en 𝔅, tal que c es el resultado del producto a y b.
+Dada la definición del álgebra de Boole como una estructura algebraica genérica, según el caso concreto de que se trate, la simbología y los nombres de las operaciones pueden variar.
+
+
+=== Axiomas necesarios ===
+Diremos que este conjunto y las operaciones así definidas: (𝔅,∼,⊕,⊙) son un álgebra de boole, si cumple los siguientes axiomas:
+
+
+=== Teoremas fundamentales ===
+Partiendo de los cinco axiomas anteriores, se pueden deducir y demostrar los siguientes teoremas fundamentales:
+
+11: Ley de involución:
+∀a∈𝔅:∼(∼a)=a
+12: Ley del complemento:
+∼U=∅,∼∅=U
+13: Principio del tercero excluido:
+∀a∈𝔅:a⊕(∼a)=U
+14: Principio de no contradicción:
+∀a∈𝔅:a⊙(∼a)=∅
+
+
+=== Orden en el álgebra de Boole ===
+Sea: (𝔅,∼,⊕,⊙) un álgebra de Boole, sean a, b dos elementos del conjunto, podremos decir entonces que a antecede a b y lo denotamos:
+
+a⪯b
+si se cumple alguna de las siguientes condiciones:
+
+a⊕b=b
+a⊙b=a
+∼a⊕b=U
+a⊙∼b=∅
+Estas cuatro condiciones se consideran equivalentes y el cumplimiento de una de ellas implica necesariamente el cumplimiento de las demás. Definiendo un conjunto parcialmente ordenado.
+Si se cumple que:
+
+a,b∈𝔅:a⪯b∨b⪯a⟶a,b→𝑐𝑜𝑚𝑝𝑎𝑟𝑎𝑏𝑙𝑒𝑠
+Para los valores a, b de 𝔅, que cumplen que a antecede a b, o que b antecede a a, se dice que a y b son comparables.
+Si se cumple que:
+
+a,b∈𝔅:a⋠b∧b⋠a⟶a,b→𝑛𝑜𝑐𝑜𝑚𝑝𝑎𝑟𝑎𝑏𝑙𝑒𝑠
+Para los valores a, b de 𝔅, que cumplen que a no antecede a b, y que b no antecede a a, se dice que a y b son no comparables.
+
+
+=== Principio de dualidad ===
+
+El concepto de dualidad permite formalizar este hecho: a toda relación o ley lógica le corresponderá su dual, formada mediante el intercambio de los operadores suma con los de producto, y de U con ∅.
+
+Con una estructura similar y las operaciones y los conjuntos permutados.
+
+
+== Otras formas de notación del álgebra de Boole ==
+En Lógica binaria se suele emplear la notación ({0,1},¯,+,⋅), común en la tecnología digital, siendo la forma más usual y la más cómoda de representar.
+Por ejemplo las leyes de De Morgan se representan así:
+
+a+b‾=a¯⋅b¯
+a⋅b‾=a¯+b¯
+Cuando el álgebra de Boole se emplea en electrónica, suele emplearse la misma denominación que para las puerta lógica AND (Y), OR (O) y NOT (NO), ampliándose en ocasiones con X-OR (O exclusiva) y su negadas NAND (NO Y), NOR (NO O) y X-NOR (equivalencia). las variables pueden representarse con letras mayúsculas o minúsculas, y pueden tomar los valores {0, 1}.
+Empleando esta notación las leyes de De Morgan se representan:
+
+NOT (a OR b)=NOT a AND NOT b
+NOT (a AND b)=NOT a OR NOT b
+En su aplicación a la lógica se emplea la notación ∧∨¬ y las variables pueden tomar los valores {F, V}, falso o verdadero, equivalentes a {0, 1}
+Con la notación lógica las leyes de De Morgan serían así:
+
+¬(a∨b)=¬a∧¬b
+¬(a∧b)=¬a∨¬b
+En el formato de Teoría de conjuntos el Álgebra de Boole toma el aspecto: (𝒫(U),∼,∪,∩)
+En esta notación las leyes de De Morgan serían así:
+
+∼(a∪b)=∼a∩∼b
+∼(a∩b)=∼a∪∼b
+Otra forma en la álgebra de conjuntos del Álgebra de Boole, las leyes de De Morgan serían así:
+
+(A∪B)C=AC∩BC
+(A∩B)C=AC∪BC
+Desde el punto de vista práctico existe una forma simplificada de representar expresiones booleanas. Se emplean apóstrofos (') para indicar la negación, la operación suma (+) se representa de la forma normal en álgebra, y para el producto no se emplea ningún signo, las variables se representan, normalmente con una letra mayúscula, la sucesión de dos variables indica el producto entre ellas, no una variable nombrada con dos letras.
+La representación de las leyes de De Morgan con este sistema quedaría así, con letra minúsculas para las variables:
+
+(a+b)′=a′b′
+(ab)′=a′+b′
+y así, empleando letras mayúsculas para representar las variables:
+
+(A+B)′=A′B′
+(AB)′=A′+B′
+Todas estas formas de representación son correctas, se utilizan de hecho, y pueden verse al consultar bibliografía. La utilización de una u otra notación no modifica el álgebra de Boole, solo su aspecto, y depende de la rama de las matemáticas o la tecnología en la que se esté utilizando para emplear una u otra notación.
+
+
+== Estructuras algebraicas que son álgebra de Boole ==
+
+Hay numerosos casos de distintos análisis de estructuras algebraicas que corresponden al álgebra de Boole, aunque en apariencia son muy diferentes, su estructura es la misma. Vamos a ver algunos de ellos, con el propósito de hacer palpable las similitudes en la estructura y los distintos ámbitos de aplicación y distinta terminología para referirse a las operaciones o a las variables.
+
+
+=== Lógica binaria ===
+
+La lógica binaria, basada en los ceros y los unos, posiblemente la forma más conocida de este álgebra, que en ocasiones da lugar a la interpretación que el álgebra de Boole es la lógica binaria exclusivamente. Así el conjunto 𝔅 en este caso está formado por dos elementos {0,1}, o {F, V}, o {no, sí}, dos valores contrapuestos, que son las dos posibles alternativas entre dos situaciones posibles, aquí, sin pérdida de la generalidad, tomaremos el conjunto: {0,1} como ya hemos dicho:
+
+𝔅={0,1}
+Donde:
+
+∅=0
+U=1
+La operación unaria interna, que llamaremos negación:
+
+¯:𝔅→𝔅a→b=a¯
+La operación unaria interna negación, definimos una aplicación que a cada elemento a de {0,1}, le asigna un b de {0,1}.
+
+∀a∈𝔅:∃!b∈𝔅/b=a¯
+Para todo elemento a en {0,1}, se cumple que existe un único b en {0,1}, tal que b es la negación de a. Como se ve en la tabla.
+
+La operación binaria interna, que llamaremos suma, circuito de interruptores en paralelo:
+
++:𝔅×𝔅→𝔅(a,b)→c=a+b
+Con la operación suma definimos una aplicación que, a cada par ordenado (a, b) de B por B, le asigna un c de B.
+
+∀(a,b)∈𝔅×𝔅:∃!c∈𝔅/c=a+b
+Para todo par ordenado (a,b) en B por B, se cumple que existe un único c en B, tal que c es el resultado de sumar a con b.
+
+la operación binaria interna, que llamaremos producto, circuito de interruptores en serie:
+
+⋅:𝔅×𝔅→𝔅(a,b)→c=a⋅b
+Con la operación producto definimos una aplicación que, a cada par ordenado (a, b) de B por B, le asigna un c de B.
+
+∀(a,b)∈𝔅×𝔅:∃!c∈𝔅/c=a⋅b
+Para todo par ordenado (a, b) en B por B, se cumple que existe un único c en B, tal que c es el resultado del producto a y b. Como se puede ver en la tabla.
+
+
+==== Axiomas ====
+Así ({0,1},¯,+,⋅) es un álgebra de Boole al cumplir los siguientes axiomas:
+
+1a: La ley asociativa de la suma:
+∀a,b,c∈{0,1}:(a+b)+c=a+(b+c)
+1b: La ley asociativa del producto:
+∀a,b,c∈{0,1}:(a⋅b)⋅c=a⋅(b⋅c)
+2a: Existencia del elemento neutro para la suma:
+∀a∈{0,1}:a+0=a
+2b: Existencia del elemento neutro para el producto:
+∀a∈{0,1}:a⋅1=a
+3a: La ley conmutativa de la suma:
+∀a,b∈{0,1}:a+b=b+a
+3b: La ley conmutativa del producto:
+∀a,b∈{0,1}:a⋅b=b⋅a
+4a: Ley distributiva de la suma respecto al producto:
+∀a,b,c∈{0,1}:a+(b⋅c)=(a+b)⋅(a+c)
+4b: Ley distributiva del producto respecto a la suma:
+∀a,b,c∈{0,1}:a⋅(b+c)=(a⋅b)+(a⋅c)
+5a: Existe elemento complementario para la suma:
+∀a∈{0,1};∃a¯∈{0,1}:a+a¯=1
+5b: Existe elemento complementario para el producto:
+∀a∈{0,1};∃a¯∈{0,1}:a⋅a¯=0
+Luego ({0,1},¯,+,⋅) es álgebra de Boole.
+
+
+==== Teoremas fundamentales ====
+Partiendo de estos axiomas se puede demostrar los siguientes teoremas:
+
+6a: Ley de idempotencia para la suma:
+∀a∈{0,1}:a+a=a
+6b: Ley de idempotencia para el producto:
+∀a∈{0,1}:a⋅a=a
+7a: Ley de dominación para la suma:
+∀a∈{0,1}:a+1=1
+7b: Ley de dominación para el producto:
+∀a∈{0,1}:a⋅0=0
+8a: Ley de identidad para la suma:
+∀a∈{0,1}:a+0=a
+8b: Ley de identidad para el producto:
+∀a∈{0,1}:a⋅1=a
+9a: Ley de absorción para la suma
+∀a,b∈{0,1}:a+(a⋅b)=a
+9b: Ley de absorción para el producto
+∀a,b∈{0,1}:a⋅(a+b)=a
+10a: Ley de De Morgan para la suma:
+∀a,b∈{0,1}:a+b=a¯⋅b¯‾
+10a: Ley de De Morgan para el producto:
+∀a,b∈{0,1}:a⋅b=a¯+b¯‾
+11: Ley de involución:
+∀a∈{0,1}:a¯¯=a
+12: Ley del complemento:
+1¯=0
+0¯=1
+13: Principio del tercero excluido:
+∀a∈{0,1}:a+a¯=1
+14: Principio de no contradicción:
+∀a∈{0,1}:a⋅a¯=0
+
+
+==== Orden en el álgebra de Boole ====
+Partiendo de ({0,1},¯,+,⋅) álgebra de Boole, dadas dos variables binarias: a, b, que cumplen alguna de estas condiciones:
+
+a+b=ba⋅b=aa¯+b=1a⋅b¯=0}⟶a≤b
+entonces a es menor o igual que b. Dados los valores binarios 0 y 1, podemos ver:
+
+0+1=1
+0⋅1=0
+0¯+1=1
+0⋅1¯=0
+Estas cuatro condiciones son equivalentes y el cumplimiento de una de ellas supone el cumplimiento de las otras, en este caso es sencillo comprobarlas todas. Luego podemos decir que 0 antecede a 1 y lo denotamos:
+
+0≤1
+Si además sabemos que 0 y 1 son valores distintos:
+
+0≤10≠1}⟶0<1
+El valor binario 0 es menor que el valor binario 1.
+
+
+=== Álgebra de conjuntos ===
+
+Dado cualquier conjunto U, se llama conjunto potencia de U, al conjunto de todos los subconjuntos posibles de U y lo denotamos 𝒫(U).
+A título de ejemplo podemos considerar:
+
+U={a,b,c,d,e,f}
+Que tiene como conjunto potencia:
+
+𝒫(U)={{},{a},{b},…,{a,b},{a,c},…,{a,b,c,d,e},…,U}
+El conjunto vacio es el que no tiene elementos y se representa:
+
+{}≡∅︀≡∅
+Podemos definir:
+
+𝔅=𝒫(U)
+Y como es obvio:
+
+∅=∅
+U=U
+Cardinalidad de un conjunto.
+Dado un conjunto U, su cardinalidad el número de elementos que tiene, que notaremos como: 𝒞(U).
+Siendo n la cardinalidad de un conjunto  U:
+
+n=𝒞(U)
+y siendo el conjunto de todos los posibles subconjuntos de U, el conjunto potencia de U: 𝒫(U), la cardinalidad del conjunto potencia será:
+
+𝒞(𝒫(U))=2𝒫(U)=2n
+Por ejemplo consideremos el conjunto vacío: ∅, la cardinalidad del conjunto vacío es:
+
+𝒞(∅)=0
+la cardinalidad del conjunto vacío es cero, dado que no tiene ningún elemento, la cardinalidad del conjunto de las partes del conjunto vacío es:
+
+𝒞(𝒫(∅))=2𝒫(∅)=20=1
+El conjunto de las partes del conjunto vacío tiene un elemento, el propio conjunto vacío:
+
+𝒫(∅)={∅}
+El conjunto vacío tiene un posible subconjunto, el conjunto vacío, y además es el único posible subconjunto que puede tener.
+Si consideramos un conjunto de un solo elemento:
+
+U={a}
+la cardinalidad de un conjunto que tiene un único elemento es:
+
+𝒞(U)=1
+La cardinalidad de las partes del conjunto será:
+
+𝒞(𝒫(U))=21=2
+El conjunto de las partes de U es:
+
+𝒫(U)=𝒫({a})={{},{a}}≡{∅,U}
+Si el conjunto tiene dos elemento:
+
+U={a,b}
+la cardinalidad de un conjunto que tiene dos elementos es:
+
+𝒞(U)=𝒞({a,b})=2
+La cardinalidad de las partes del conjunto será:
+
+𝒞(𝒫(U))=22=4
+El conjunto de las partes de U es:
+
+𝒫(U)=𝒫({a,b})={{},{a},{b},{a,b}}≡{∅,{a},{b},U}
+Para conjuntos de más elementos se aplica el mismo criterio.
+
+La operación unaria interna, que llamaremos complemento:
+
+C:𝒫(U)→𝒫(U)A→B=AC
+En esta operación definimos una aplicación que, a cada elemento A de P(U), le asigna un B de P(U).
+
+∀A∈𝒫(U):∃!B∈𝒫(U)/B=AC
+Para todo elemento A en P(U), se cumple que existe un único B en P(U), tal que B es el complemento de A.
+Definiendo el complemento de un conjunto así:
+
+B=AC⟶∀x∈B:x∈U∧x∉A
+B es el complemento de A, si se cumple que para todo x que pertenezca a B, x pertenece a U y x no pertenece a A.
+
+La primera operación binaria la llamaremos unión:
+
+∪:𝒫(U)×𝒫(U)→𝒫(U)(A,B)→C=A∪B
+Con esta operación binaria interna definimos una aplicación que, a cada par ordenado (A, B) de P(U) por P(U), le asigna un C de P(U).
+
+∀(A,B)∈𝒫(U)×𝒫(U):∃!C∈𝒫(U)/C=A∪B
+Para todo par ordenado (A,B) en P(U) por P(U), se cumple que existe un único C en P(U), tal que C es la unión A y B.
+Definiendo la unión de dos conjuntos como:
+
+C=A∪B⟶∀x∈C:x∈A∨x∈B
+El conjunto C es la unión de A y B, si para todo elemento x de C, se cumple que x es elemento de A o de B
+
+La segunda operación binaria la llamaremos intersección:
+
+∩:𝒫(U)×𝒫(U)→𝒫(U)(A,B)→C=A∩B
+Con lo que definimos una aplicación que, a cada par ordenado (A, B) de P(U) por P(U), le asigna un C de P(U).
+
+∀(A,B)∈𝒫(U)×𝒫(U):∃!C∈𝒫(U)/C=A∩B
+Para todo par ordenado (A,B) en P(U) por P(U), se cumple que existe un único C en P(U), tal que C es la intersección A y B.
+Definiendo la intersección de dos conjuntos como:
+
+C=A∩B⟶∀x∈C:x∈A∧x∈B
+El conjunto C es la intersección de A y B, si para todo elemento x de C, se cumple que x es elemento de A y de B.
+
+
+==== Axiomas ====
+Con lo que podemos plantear: (𝒫(U),C,∪,∩), para un U conocido, como álgebra de Boole si cumple las siguientes axiomas:
+
+1a: La ley asociativa de la unión:
+∀A,B,C∈𝒫(U):(A∪B)∪C=A∪(B∪C)
+1b: La ley asociativa de la intersección:
+∀A,B,C∈𝒫(U):(A∩B)∩C=A∩(B∩C)
+2a: Existencia del elemento neutro para la unión:
+∀A∈𝒫(U):A∪∅=A
+2b: Existencia del elemento neutro para la intersección:
+∀A∈𝒫(U):A∩U=A
+3a: La ley conmutativa de la unión:
+∀A,B∈𝒫(U):A∪B=B∪A
+3b: La ley conmutativa de la intersección:
+∀A,B∈𝒫(U):A∩B=B∩A
+4a: Ley distributiva de la unión respecto de la intersección:
+∀A,B,C∈𝒫(U):A∪(B∩C)=(A∪B)∩(A∪C)
+4b: Ley distributiva de la intersección respecto a la unión:
+∀A,B,C∈𝒫(U):A∩(B∪C)=(A∩B)∪(A∩C)
+5a: Existe elemento complementario para la unión:
+∀A∈𝒫(U);∃AC∈𝒫(U):A∪AC=U
+5b: Existe elemento complementario para la intersección:
+∀A∈𝒫(U);∃AC∈𝒫(U):A∩AC=∅
+Concluyendo que (𝒫(U),C,∪,∩) es un álgebra de boole.
+
+
+==== Teoremas fundamentales ====
+Partiendo de estos axiomas se puede demostrar los siguientes teoremas:
+
+6a: Ley de idempotencia para la unión:
+∀A∈𝒫(U):A∪A=A
+6b: Ley de idempotencia para la intersección:
+∀A∈𝒫(U):A∩A=A
+7a: Ley de dominación para la unión:
+∀A∈𝒫(U):A∪U=U
+7b: Ley de dominación para la intersección:
+∀A∈𝒫(U):A∩∅=∅
+8a: Ley de identidad para la unión:
+∀A∈𝒫(U):A∪∅=A
+8b: Ley de identidad para la intersección:
+∀A∈𝒫(U):A∩U=A
+9a: ley de absorción para la unión:
+∀A,B∈𝒫(U):A∪(A∩B)=A
+9a: ley de absorción para la intersección:
+∀A,B∈𝒫(U):A∩(A∪B)=A
+10a: Ley de De Morgan para la unión:
+∀A,B∈𝒫(U):A∪B=(AC∩BC)C
+10b: Ley de De Morgan para la inersección:
+∀a,b∈𝒫(U):A∩B=(AC∪BC)C
+11: Ley de involución:
+∀A∈𝒫(U):ACC=A
+12: Ley del complemento:
+UC=∅
+∅C=U
+13: Principio del tercero excluido:
+∀A∈𝒫(U):A∪AC=U
+14: Principio de no contradicción:
+∀A∈𝒫(U):A∩AC=∅
+
+
+==== Orden en el álgebra de Boole ====
+Dado (𝒫(U),C,∪,∩) álgebra de Boole, podemos comprobar:
+
+A∪B=B
+A∩B=A
+AC∪B=U
+A∩BC=∅
+Para los conjuntos A y B que cumplen estas propiedades, podemos decir que A antecede a B, que en el caso de conjuntos se diría A es igual o un subconjunto de B y lo denotamos:
+
+A⊆B
+Entendiéndose que A es igual o un subconjunto de B cuando:
+
+A⊆B⟶∀x∈A:x∈B
+El conjunto A es igual o un subconjunto de B, si para todo elemento x que pertenezca a A, x pertenece a B.
+También se puede comprobar:
+
+∀B∈𝒫(U):B∪U=UB∩U=BBC∪U=UB∩UC=∅⟶B⊆U
+Para todo B de las partes de U, si se cumple que: la unión de B y U es U, la intersección de B y U es B, la unión del complemento de B y U es U, la intersección de B y el complemento de U es el conjunto vacío, entonces B es igual o un subconjunto de U.
+Esta conclusión forma parte de la definición de las partes de U, pero se puede llegar a ella por el cumplimiento de una de las cuatro condiciones expuestas, como ya se mencionó, las cuatro condiciones son equivalentes y el cumplimiento de una de ellas implica el cumplimiento de las demás.
+Aplicando el mismo razonamiento podemos ver:
+
+∀A∈𝒫(U):∅∪A=A∅∩A=∅∅C∪A=U∅∩AC=∅⟶∅⊆A
+Siendo A un conjunto de las partes de U, llegando a la conclusión de que el conjunto vacío es igual o un subconjunto de A.
+
+
+=== Lógica proposicional ===
+
+Una proposición, o un predicado, es un valor de verdad que puede expresarse de forma verbal o con expresiones o relaciones matemática o lógica, por ejemplo:
+
+'Hoy es miércoles.'
+'El edificio es alto.'
+'El perro está ladrando.'
+Son proposiciones expresadas verbalmente, y también lo son:
+
+'El número 2 es par'
+'El número 7 es divisor de 100'
+Dado que cada una de ellas puede ser verdadera o falsa, las proposiciones suelen designarse con letra:
+
+p= 'Llueve'
+q= 'Llueve mucho'
+r= 'Llevo paraguas'
+s= 'La calle está mojada'
+Las afirmaciones verdadero y falso también son proposiciones, designaremos con: 𝔅 al conjunto de proposiciones, a fin de ver que la lógica de proposiciones es un álgebra de Boole, además consideraremos:
+
+∅⟶⊥=F=falso
+U⟶⊤=V=verdadero
+La operación unaria interna, que llamaremos negación:
+¬:𝔅→𝔅a→b=¬a
+La operación unaria interna negación, definimos una aplicación que a cada proposición a, le asigna otra poposición b.
+
+∀a∈𝔅:∃!b∈𝔅/b=¬a
+Para toda proposición a, se cumple que existe una única proposición b, tal que b es la negación de a.
+
+La primera operación binaria interna, que llamaremos disyunción:
+∨:𝔅×𝔅→𝔅(a,b)→c=a∨b
+Con la operación disyunción, definimos una aplicación que a cada par ordenado (a, b) de B por B, le asigna un c de B.
+
+∀(a,b)∈𝔅×𝔅:∃!c∈𝔅/c=a∨b
+Para todo par ordenado (a,b) en B por B, se cumple que existe un único c en B, tal que c es el resultado de la disyunción de a y b.
+
+La segunda operación binaria interna, que llamaremos conjunción:
+∧:𝔅×𝔅→𝔅(a,b)→c=a∧b
+Con la operación conjunción definimos una aplicación que, a cada par ordenado (a, b) de B por B, le asigna un c de B.
+
+∀(a,b)∈𝔅×𝔅:∃!c∈𝔅/c=a∧b
+Para todo par ordenado (a, b) en B por B, se cumple que existe un único c en B, tal que c es el resultado de la conjunción de a y b.
+
+
+==== Axiomas ====
+Así (𝔅,¬,∨,∧) es un álgebra de Boole al cumple los siguientes axiomas:
+
+1a: La ley asociativa de la disyunción:
+∀a,b,c∈𝔅:(a∨b)∨c=a∨(b∨c)
+1b: La ley asociativa de la conjunción:
+∀a,b,c∈𝔅:(a∧b)∧c=a∧(b∧c)
+2a: Existencia del elemento neutro para la disyunción:
+∀a∈𝔅:a∨F=a
+2b: Existencia del elemento neutro para la conjunción:
+∀a∈𝔅:a∧V=a
+3a: La ley conmutativa de la disyunción:
+∀a,b∈𝔅:a∨b=b∨a
+3b: La ley conmutativa de la conjunción:
+∀a,b∈𝔅:a∧b=b∧a
+4a: Ley distributiva de la disyunción respecto a la conjunción:
+∀a,b,c∈𝔅:a∨(b∧c)=(a∨b)∧(a∨c)
+4b: Ley distributiva de la conjunción respecto a la disyunción:
+∀a,b,c∈𝔅:a∧(b∨c)=(a∧b)∨(a∧c)
+5a: Existe elemento complementario para la disyunción:
+∀a∈𝔅;∃¬a∈𝔅:a∨¬a=V
+5b: Existe elemento complementario para la conjunción:
+∀a∈𝔅;∃¬a∈𝔅:a∧¬a=F
+Luego (𝔅,¬,∨,∧) es álgebra de boole.
+
+
+==== Teoremas fundamentales ====
+Partiendo de estos axiomas se puede demostrar los siguientes teoremas:
+
+6a: Ley de idempotencia para la disyunción:
+∀a∈𝔅:a∨a=a
+6b: Ley de idempotencia para la conjunción:
+∀a∈𝔅:a∧a=a
+7a: Ley de dominación para la disyunción:
+∀a∈𝔅:a∨V=V
+7b: Ley de dominación para la conjunción:
+∀a∈𝔅:a∧F=F
+8a: Ley de identidad para la disyunción:
+∀a∈𝔅:a∨F=a
+8b: Ley de identidad para la conjunción:
+∀a∈𝔅:a∧V=a
+9a:  Ley de absorción para la disyunción:
+∀a,b∈𝔅:a∨(a∧b)=a
+9b:  Ley de absorción para la conjunción:
+∀a,b∈𝔅:a∧(a∨b)=a
+10a: Ley de De Morgan para la disyunción:
+∀a,b∈𝔅:a∨b=¬(¬a∧¬b)
+10b: Ley de De Morgan para la conjunción:
+∀a,b∈𝔅:a∧b=¬(¬a∨¬b)
+11: Ley de involución:
+∀a∈𝔅:¬¬a=a
+12: Ley de complemento:
+¬V=F
+¬F=V
+13: Principio del tercero excluido:
+∀a∈𝔅:a∨¬a=V
+14: Principio de no contradicción:
+∀a∈𝔅:a∧¬a=F
+
+
+==== Orden en el álgebra de Boole ====
+Sabiendo que (𝔅,¬,∨,∧) es álgebra de Boole, se puede comprobar que:
+
+a∨b=b
+a∧b=a
+¬a∨b=V
+a∧¬b=F
+Para las proposiciones: a, b que cumplen alguna de estas condiciones se puede afirmar que a antecede a b. Que en el caso de proposiciones o predicados se dice que a es tanto o más fuerte que b, o que b es más débil que a, y lo representamos:
+
+a≼b
+Así por ejemplo dadas las proposiciones:
+
+a= Llueve mucho
+b= Llueve
+podemos ver:
+
+a∨b=b
+Si: llueve mucho o llueve entonces llueve.
+Si se da la circunstancia de cualesquiera de dos, que llueve mucho o llueve, claramente llueve en cualquier caso.
+
+a∧b=a
+Si: llueve mucho y llueve entonces llueve mucho.
+Si afirmamos que llueve mucho y que llueve, y se cumplen las dos circunstancias entonces es que llueve mucho.
+
+¬a∨b=V
+Si: no llueve mucho o llueve es verdadero.
+No llueve mucho indica que puede que llueva poco o que no llueva, si no llueve mucho o llueve abarca todas las posibilidades, desde tiempo seco a muy lluvioso, luego la afirmación es verdadera en todo caso.
+
+a∧¬b=F
+Si: llueve mucho y no llueve es falso.
+Si afirmamos que llueve mucho y simultáneamente que no llueve, la afirmación es claramente falsa.
+La afirmación más restrictiva es la más fuerte y la menos restrictiva la más débil, en este caso:
+
+lluevemucho≼llueve
+La proposición llueve mucho es tanto o más fuerte que llueve, la afirmación llueve mucho es un caso particular o el mismo caso de llueve.
+
+
+== Operaciones en álgebra de Boole ==
+
+El álgebra de Boole se basa en un conjunto en el que se han definidos tres operaciones internas: una unaria y dos binarias, como ya hemos visto, siendo cómoda esta definición. Estrictamente hablando solo son necesarias dos, la unaria y una de las binarias, así, por ejemplo, en la lógica binaria con la negación y el producto podemos definir la suma.
+
+Con la ley de De Morgan:
+
+∀a,b∈{0,1}:a+b‾=a¯⋅b¯⟶a+b=a¯⋅b¯‾
+Esta expresión resulta más compleja, pero partiendo de la negación y el producto binarios se define la suma binaria.
+En la imagen de la derecha podemos ver un circuito en paralelo de dos pulsadores a y b, que corresponde a la suma binaria de a y b, y su equivalente en un circuito en serie de a y b, los dos dan como resultado la misma tabla de verdad, y por tanto son equivalentes, lo artificioso del circuito serie para obtener el mismo resultado que en un circuito paralelo deja ver lo conveniente de considerar esa función, la posibilidad de obtener la suma de dos variables binarias mediante la negación y el producto señalan que, de forma primaria, el álgebra de Boole se basa solo en dos operaciones, y que cualquier expresión en la que intervenga la suma puede transformarse en otra equivalente en la que solo intervienen la negación y el producto.
+En el caso de la teoría de conjuntos con el complemento y la intersección podemos definir la unión:
+
+(A∪B)C=AC∩BC⟶A∪B=(AC∩BC)C
+De una forma similar al álgebra binaria, o cualquier otra álgebra de Boole, La definición del álgebra con solo dos operaciones complica las expresiones, pero permite determinar ciertas relaciones muy útiles, así como otras operaciones distintas.
+En el álgebra de Boole definido en un conjunto 𝔅 las operaciones son internas, dado que parte de elemento de 𝔅, para obtener un resultado en 𝔅.
+Sin perdida de la generalidad, y dado los distintos formas que puede adoptar el álgebra de Boole consideraremos la lógica proposicional con las proposiciones: a, c, b, etc. Que pueden tomar los valores verdadero: V o falso: F. Y las conectivas lógicas sobre esas proposiciones que dan como resultado otras proposiciones lógicas, cada proposición: a, b, c, etc. Define un conjunto A, B, C, etc. Que podemos representar de forma gráfica en un diagrama de Venn.
+Podemos ver estas conectivas lógicas para: 0, 1 y 2 variables en un diagrama de Hasse:
+
+
+=== Operaciones por el número de argumentos ===
+Si vemos las distintas operaciones por su número de argumentos podemos distinguir:
+
+
+==== Sin argumentos ====
+
+Las operaciones lógicas sin argumentos son:
+
+⋅f1f2⋅VF
+f1()≡⊤≡V
+f2()≡⊥≡F
+
+
+==== Con un argumento ====
+
+Las operaciones con solo un argumento son:
+
+af1f2f3f4VVVFFFVFVF
+f1(a)≡f1()≡⊤≡V
+f2(a)=a
+f3(a)=¬a
+f4(a)≡f2()≡⊥≡F
+
+
+==== Con dos argumentos ====
+
+Las operaciones que necesitan dos argumentos son:
+
+abf1f2f3f4f5f6f7f8f9f10f11f12f13f14f15f16VVVVVVVVVVFFFFFFFFVFVVVVFFFFVVVVFFFFFVVVFFVVFFVVFFVVFFFFVFVFVFVFVFVFVFVF
+f1(a,b)≡f1(a)≡f1(b)≡f1()≡⊤≡V
+f2(a,b)=a∨b
+f3(a,b)=a←b
+f4(a,b)≡f2(a)=a
+f5(a,b)=a→b
+f6(a,b)≡f2(b)=b
+f7(a,b)=a↔b
+f8(a,b)=a∧b
+f9(a,b)=a↑b
+f10(a,b)=a↮b
+f11(a,b)≡f3(b)=¬b
+f12(a,b)=a↛b
+f13(a,b)≡f3(a)=¬a
+f14(a,b)=a↚b
+f15(a,b)=a↓b
+f16(a,b)≡f4(a)≡f4(b)≡f2()≡⊥≡F
+
+
+=== Operaciones nularias ===
+Una operación nularia es la que devuelve un valor sin necesidad de argumentos, podemos ver tautología y contradicción.
+
+La tautología presenta el valor verdadero sin necesidad de argumentos o independientemente de las variables sobre la que se calcule. En teoría de conjuntos corresponde al conjunto universal.
+En lógica proposicional corresponde al valor: verdadero:
+
+⊤:∅⟶𝕌()⟶a=⊤()≡a=V
+En un circuito de conmutación corresponde a una conexión fija o puente cerrado.
+
+La contradicción, por el contrario, presenta siempre el valor falso, sin necesitar argumentos o independientemente de los argumentos presentados. En teoría de conjuntos corresponde al conjunto vacío.
+En lógica proposicional corresponde al valor: falso:
+
+⊥:∅⟶𝕌()⟶a=⊥()≡a=F
+En un circuito de conmutación, corresponde a la no conexión o puente abierto.
+
+
+=== Operaciones unarias ===
+Una operación unaria es la que solo necesita un argumento para presentar un resultado, podemos ver dos operaciones unarias: identidad y negación.
+
+La operación identidad de una afirmación presenta el valor de la variable.
+
+id:𝕌⟶𝕌a⟶b=id(a)≡b=a
+Esta operación se puede hacer con el dispositivo electrónico amplificador buffer.
+
+En un circuito de conmutación corresponde a un interruptor normalmente abierto: Interruptor NA.
+
+La operación negación lógica de una variable presenta el valor contrario del argumento, o los casos contrarios de los recogidos en el argumento.
+
+¬:𝕌⟶𝕌a⟶b=¬(a)≡b=¬a
+Esta operación se hace con la Puerta NOT.
+
+En un circuito de conmutación corresponde a un interruptor normalmente cerrado: Interruptor NC.
+
+
+=== Operaciones binarias ===
+La operación binaria es la que necesita dos argumentos, de hecho es la forma más generalizada de operación, normalmente cuando nos referimos a operaciones, nos referimos a operaciones binarias, en el álgebra de Boole podemos ver las siguientes operaciones binarias:
+
+La Disyunción lógica acepta dos argumentos presentando como resultado verdadero si uno u otro de los argumentos es verdadero.
+La disyunción puede expresarse:
+
+a∨b
+Esta operación es conmutativa.
+La operación disyunción lógica de proposiciones, es equivalente a la unión de conjuntos en teoría de conjuntos, a la puerta lógica OR:
+
+y al circuito en paralelo en circuitos de conmutación
+
+La Disyunción opuesta presenta resultado verdadero solo cuando sus dos argumentos son falsos. Esta operación es la negación de la disyunción.
+a↓b=¬(a∨b)=¬a∧¬b
+Esta operación es conmutativa.
+La negación conjunta de proposiciones es equivalente a la puerta lógica NOR.
+
+La Conjunción lógica presenta resultado verdadero solo cuando sus dos argumentos son verdaderos.
+∧:𝕌×𝕌⟶𝕌(a,b)⟶c=∧(a,b)≡c=a∧b
+Esta operación es conmutativa.
+Normalmente representado:
+
+a∧b
+La conjunción lógica de proposiciones es equivalente a la intersección de conjuntos en teoría de conjuntos, o a la puerta lógica AND:
+
+en circuitos de conmutación sería un circuito en serie de interruptores.
+
+La Conjunción opuesta presenta resultado verdadero en todos los casos excepto cuando sus dos argumentos son verdaderos. Esta operación es la negación de la conjunción.
+a↑b=¬(a∧b)=¬a∨¬b
+Esta operación es conmutativa.
+La conjunción opuesta de proposiciones es equivalente a la puerta lógica NAND.
+
+La Implicación lógica presenta resultado falso si el primer argumento es verdadero y el segundo falso, en el resto de los casos presenta resultado verdadero, esta operación no es conmutativa y puede expresarse:
+a→b=¬a∨b=(a∧b)∨¬a
+Esta operación no es conmutativa.
+A esta operación también se llama implicación: a implica b:
+
+si a es verdadero b es verdadero.
+si a es falso y b es verdadero, la implicación es falsa.
+si a es falsa, la implicación es verdadera independientemente el valor de b.
+A esta operación le corresponde un conjunto de puertas lógicas complejas:
+
+La Adjunción lógica presenta resultado verdadero si el primer argumento es verdadero y el segundo falso, en el resto de los casos presenta resultado falso, esta operación no es conmutativa y es la negación de la condicional material, también suele llamarse diferencia de a y b, puede expresarse:
+a↛b=¬(a→b)=a∧¬b=a−b
+Esta operación no es conmutativa.
+A esta operación le corresponde un conjunto de puertas lógicas complejas:
+
+La Implicación opuesta es la operación que presenta resultado falso si el primer argumento es falso y el segundo verdadero, en el resto de los casos presenta resultado verdadero, esta operación no es conmutativa y es el resultado de permutar a y b en la condicional material, puede expresarse:
+a←b=a∨¬b
+Esta operación no es conmutativa.
+A esta operación le corresponde un conjunto de puertas lógicas complejas:
+
+La Adjunción opuesta presenta resultado verdadero si el primer argumento es falso y el segundo verdadero, en el resto de los casos presenta resultado falso, esta operación no es conmutativa y es la negación de la condicional inverso, también suele llamarse diferencia: b - a, puede expresarse:
+a↚b=¬(a←b)=¬a∧b=b−a
+Esta operación no es conmutativa.
+A esta operación le corresponde un conjunto de puertas lógicas complejas:
+
+La Bicondicional presenta resultado verdadero si los dos argumentos son iguales, esto es: si a y b son verdaderos o si a y b son falsos.
+a↔b=(a→b)∧(a←b)=(¬a∨b)∧(a∨¬b)=(a∧b)∨(¬a∧¬b)
+Esta operación es conmutativa.
+Le corresponde la Puerta XNOR.
+
+La Disyunción exclusiva presenta resultado verdadero si los dos argumentos son dispares, esto es si de los dos argumentos uno es verdadero y otro falso, es la negación de la bicondicional:
+a↮b=¬(a↔b)=(a∧¬b)∨(¬a∧b)=a⊻b
+Esta operación es conmutativa.
+Esta operación también se llama o exclusivo, uno o el otro pero no los dos, le corresponde la puerta lógica: XOR.
+
+
+== Fórmula de Boole bien formada ==
+
+Partiendo de un conjunto: 𝔅 y donde a, b, c, d, ... son variables o constantes que pueden tomar valores del conjunto 𝔅, donde se han definido las siguientes operaciones internas:
+
+∼:𝔅→𝔅a→b=∼a
+⊕:𝔅×𝔅→𝔅(a,b)→c=a⊕b
+⊙:𝔅×𝔅→𝔅(a,b)→c=a⊙b
+podemos decir que son fórmulas bien formadas: fbf:
+1: Una variable o constante:
+
+a
+2: La negación de una variable o constante:
+
+∼a
+3: La operación binaria entre dos variables o constantes:
+
+a⊕b
+4: El resultado de sustituir en una fórmula bien formada, una variable o constante por una fórmula bien formada:
+
+a⊕ba=c⊙d}⟶(c⊙d)⊕b
+La aplicación repetida de estos criterios dará siempre una fórmula bien formada.
+ejemplo:
+
+∼aa=b⊙c}⟶∼(b⊙c)c=d⊕e}⟶∼(b⊙(d⊕e))
+Se podrán emplear tantos paréntesis como sean necesarios para evitar ambigüedades, evitando siempre la utilización superflua de paréntesis.
+
+
+=== Jerarquía de los operadores ===
+Al evaluar una expresión booleana, deben realizarse las operaciones de acuerdo con su nivel jerárquico, realizando primero la de mayor jerarquía. Si existen paréntesis, deben resolverse primero los más internos y trabajar hacia fuera. En ausencia de paréntesis, la jerarquía de las operaciones es, de mayor a menor, la siguiente:
+
+¬∼
+∧⊙
+∨⊕
+→
+↔
+Si se tienen varias operaciones con la misma jerarquía, éstas pueden ser evaluadas de derecha a izquierda o de izquierda a derecha, el resultado será el mismo.
+Como ejemplo, considérese la evaluación de las siguientes expresiones booleanas:
+
+∼a⊙b⟷(∼a)⊙b
+a⊕b⊙c⟷a⊕(b⊙c)
+a⊕b⊕c⟷(a⊕b)⊕c⟷a⊕(b⊕c)
+
+
+== Regla de inferencia en álgebra de Boole ==
+
+En lógica, una regla de inferencia, o regla de transformación es una forma lógica que consiste en una función que toma premisas, que son ciertas, analiza su sintaxis, y devuelve una conclusión (o conclusiones), a diferencia de la simplificación de funciones lógicas, que partiendo de una expresión la transforma simplificándola, hasta llegar a una expresión mínima equivalente.
+Aquí veremos las reglas de inferencia, que partiendo de premisas ciertas, llega a conclusiones ciertas, en operaciones de dos variables.
+⊤a∨ba←baa→bba↔ba∧ba↑ba↮b¬ba↛b¬aa↚ba↓b⊥abf1f2f3f4f5f6f7f8f9f10f11f12f13f14f15f16VVVVVVVVVVFFFFFFFFVFVVVVFFFFVVVVFFFFFVVVFFVVFFVVFFVVFFFFVFVFVFVFVFVFVFVF
+
+La función: f2(a,b) .
+a∨b¬a∴ba∨b¬b∴a
+La función: f3(a,b) .
+a←b¬a∴¬ba←bb∴a
+La función: f5(a,b) .
+a→ba∴ba→b¬b∴¬a
+La función: f7(a,b) .
+a↔ba∴ba↔b¬a∴¬ba↔bb∴aa↔b¬b∴¬a
+La función: f8(a,b) .
+a∧b∴aa∧b∴b
+La función: f9(a,b) .
+a↑ba∴¬ba↑bb∴¬a
+La función: f10(a,b) .
+a↮ba∴¬ba↮b¬a∴ba↮bb∴¬aa↮b¬b∴a
+La función: f12(a,b) .
+a↛b∴aa↛b∴¬b
+La función: f14(a,b) .
+a↚b∴¬aa↚b∴b
+La función: f15(a,b) .
+a↓b∴¬aa↓b∴¬b
+
+
+== Véase también ==
+Retículo (matemáticas)
+Función booleana
+Formas Canónicas (Álgebra de Boole)
+Circuito de conmutación
+Lógica binaria
+Puerta lógica
+Sistema digital
+Tabla de verdad
+Operador a nivel de bits
+
+
+== Referencias ==
+ 
+
+
+== Bibliografía ==
+González Carlomán, Antonio.  Universidad de Oviedo. Servicio de Publicaciones, ed. Retículo completo de Boole, lógica matemática, teoría de conjuntos (2006 edición). ISBN 84-8317-534-7. 
+García Zubia, Javier; Sanz Martínez, Jesús; Sotomayor Basilio, Borja.  Universidad de Deusto. Departamento de Publicaciones, ed. Boole-Deusto v2.1 entorno de diseño lógico (2005 edición). ISBN 84-7485-973-5. 
+Giménez Pradales, José Miguel.  Universidad Politécnica de Cataluña. Departamento de Matemática Aplicada III, ed. Álgebra de Boole para ingeniera técnica (2004 edición). ISBN 84-933451-0-5. 
+García Zubia, Javier; Sanz Martínez, Jesús; Sotomayor Basilio, Borja.  Universidad de Deusto. Departamento de Publicaciones, ed. Boole-Deusto entorno de diseño lógico (2004 edición). ISBN 84-7485-929-8. 
+Montes Lozano, Antoni.  Editorial UOC, S.L., ed. Álgebras de Boole (2002 edición). ISBN 84-8429-979-1. 
+Montes Lozano, Antoni.  Editorial UOC, S.L., ed. Álgebras de Boole (2002 edición). ISBN 84-8429-926-0. 
+González Carlomán, Antonio.  Universidad de Oviedo. Servicio de Publicaciones, ed. Retículo completo de Boole. Lógica matemática teoría de conjuntos (2001 edición). ISBN 84-8317-264-X. 
+Martínez Garza, Jaime; Olvera Rodríguez. Organización y arquitectura de computadoras (2000 edición). ISBN 968-444-417-6.  
+Ginés Gómez, José Carlos.  Gines Gómez, José Carlos, ed. Puertas lógicas y álgebra de Boole, electrónica digital técnica de telecomunicación (1998 edición). ISBN 84-607-9518-7. 
+Tiñena Salvañá, Francesc.  Editorial UOC, S.L., ed. Àlgebres de Boole (gestió) (1998 edición). ISBN 84-8318-582-2. 
+Tiñena Salvañá, Francesc.  Editorial UOC, S.L., ed. Àlgebres de Boole (1998 edición). ISBN 84-8318-614-4. 
+Masip Bruin, Xavier; Román Jiménez, José Antonio; Sánchez López, Sergio.  Ediciones UPC, S.L., ed. Álgebra de Boole y funciones lógicas (1996 edición). ISBN 84-89636-20-6. 
+AYRES, Frank.  Mc Graw-Hill. Serie Schaum, ed. Álgebra Moderna (1994 edición). ISBN 968-422-917-8. 
+Permingeat, Noel; Glaude, Denis.  Editorial Vicens-Vives, S.A., ed. Álgebra de Boole (1993 edición). ISBN 84-316-3294-1. 
+Jane Ihnsa, Ignacio.  Universidad de Barcelona. Publicaciones y Ediciones, ed. Álgebras de Boole y lógica (1989 edición). ISBN 84-7875-040-1. 
+Casanova, Gastón (1 de mayo de 1975).  Editorial Tecnos, ed. El álgebra de Boole (1975 edición). ISBN 84-309-0580-4. 
+
+
+== Enlaces externos ==
+ Wikimedia Commons alberga una categoría multimedia sobre Álgebra de Boole.
+Álgebra de Boole
+Álgebra de Boole
+TEMA 6. ÁLGEBRA DE BOOLE
+TEMA 3. Álgebra de Boole
+Álgebra de Boole y puertas lógicas
+Álgebra de Boole y circuitos con puertas lógicas Archivado el 26 de mayo de 2012 en Wayback Machine.
+Tema 5: Álgebra de Boole y Funciones Lógicas
+BOOLE-DEUSTO SW didáctico: Tablas de verdad, V-K, autómatas...
+Álgebra de Boole y Diseño de Computadoras (PDF)
+Curso Completo de Electrónica Digital Archivado el 17 de junio de 2012 en Wayback Machine.

@@ -1,0 +1,162 @@
+Un árbol de decisión es una estructura de partición recursiva para el soporte a la toma de decisiones que utiliza un modelo en forma de árbol de decisiones y sus posibles consecuencias, incluidos los resultados de eventos de azar, costos de recursos y utilidad. Es una forma de representar un algoritmo que solo contiene sentencias condicionales de control.
+Los árboles de decisión se utilizan habitualmente en la investigación operativa, concretamente en el análisis de decisiones,​ para ayudar a identificar la estrategia con mayor probabilidad de alcanzar un objetivo, pero también son una herramienta popular en el aprendizaje automático.
+
+
+== Visión general ==
+Un árbol de decisión es una estructura similar a un diagrama de flujo en la que cada nodo interno representa una prueba sobre un atributo (por ejemplo, si el lanzamiento de una moneda resulta en cara o cruz), cada rama representa el resultado de la prueba y cada nodo hoja representa una etiqueta de clase (decisión tomada tras computar todos los atributos). Las rutas de la raíz a la hoja representan reglas de clasificación.
+En el análisis de decisiones, un árbol de decisión y el estrechamente relacionado diagrama de influencia son utilizados como herramientas visuales y analíticas de apoyo a la toma de decisiones, donde se calculan los valores esperados (o la utilidad esperada) de las alternativas en competencia.
+Un árbol de decisión consta de tres tipos de nodos:​
+
+Nodos de decisión – típicamente representados por cuadrados
+Nodos de azar (o incertidumbre) – típicamente representados por círculos
+Nodos terminales (o finales) – típicamente representados por triángulos
+Los árboles de decisión se utilizan habitualmente en la investigación operativa y la administración de operaciones. Si, en la práctica, las decisiones deben tomarse en línea sin marcha atrás y con información incompleta, el árbol de decisión debe complementarse con un modelo de probabilidad como modelo de mejor elección o algoritmo de selección en línea.[cita requerida] Otro uso de los árboles de decisión es como método descriptivo para calcular probabilidades condicionales.
+Los árboles de decisión, los diagramas de influencia, las funciones de utilidad y otras herramientas y métodos de análisis de decisiones se enseñan a estudiantes de grado en escuelas de negocios, economía de la salud y salud pública, y son ejemplos de métodos de investigación operativa o ciencia de la administración. Estas herramientas también se utilizan para predecir las decisiones de los integrantes de un hogar en situaciones habituales y de emergencia.​​
+
+
+== Elementos estructurales de un árbol de decisión ==
+
+
+=== Componentes de un árbol de decisión ===
+
+Trazado de izquierda a derecha, un árbol de decisión solo posee nodos de bifurcación (rutas que se dividen), pero no nodos sumidero o de convergencia (rutas que se unen). Por ende, cuando se dibujan manualmente pueden crecer enormemente y volverse difíciles de trazar a mano por completo. Tradicionalmente, los árboles de decisión se han elaborado a mano —como muestra el ejemplo adjunto—, aunque cada vez es más frecuente el empleo de software especializado.
+
+
+=== Reglas de decisión ===
+El árbol de decisión puede linealizarse en reglas de decisión,​ donde el desenlace es el contenido del nodo hoja, y las condiciones a lo largo de la trayectoria conforman una conjunción en la cláusula condicional (if). En general, las reglas tienen la forma:
+
+si condición1 y condición2 y condición3 entonces resultado.
+Las reglas de decisión pueden generarse construyendo reglas de asociación con la variable objetivo a la derecha. También pueden denotar relaciones temporales o causales.​
+
+
+=== Árbol de decisión con símbolos de diagrama de flujo ===
+Comúnmente, un árbol de decisión se dibuja utilizando símbolos de diagrama de flujo, ya que resulta más fácil de leer y comprender para muchas personas. Cabe notar que existe un error conceptual en el cálculo de la rama «Proceder» (Proceed) del árbol mostrado abajo; el error se relaciona con el cómputo de las costas procesales otorgadas en una acción legal.
+
+
+=== Ejemplo de análisis ===
+El análisis puede considerar las preferencias del tomador de decisiones (por ejemplo, una empresa) o su función de utilidad, por ejemplo:
+
+La interpretación básica en este escenario es que la empresa prefiere el riesgo y los rendimientos de B bajo coeficientes de aversión al riesgo realistas (superiores a $400K; en ese rango de aversión al riesgo, la empresa necesitaría modelar una tercera estrategia: «Ni A ni B»).
+Otro ejemplo, habitual en cursos de investigación operativa, es la distribución de socorristas en playas (conocido en inglés como el problema «Life's a Beach»).​ El ejemplo describe dos playas con socorristas que deben repartirse entre ambas. Existe un presupuesto máximo B que puede distribuirse en total entre las dos playas y, mediante una tabla de rendimientos marginales, los analistas pueden decidir cuántos socorristas asignar a cada una.
+
+En este ejemplo, se puede trazar un árbol de decisión para ilustrar los principios de los rendimientos decrecientes en la playa n.º 1.
+
+El árbol de decisión ilustra que, al distribuir secuencialmente los socorristas, colocar el primer socorrista en la playa n.º 1 resulta óptimo si solo hay presupuesto para 1 socorrista. Sin embargo, si se cuenta con presupuesto para dos, ubicar a ambos en la playa n.º 2 previene un mayor número de ahogamientos en total.
+
+
+=== Diagrama de influencias ===
+Gran parte de la información de un árbol de decisión puede representarse de forma más compacta mediante un diagrama de influencia, centrando la atención en las variables clave y en las relaciones entre eventos.
+
+
+== Inducción de reglas de asociación ==
+
+Los árboles de decisión también pueden considerarse como modelos generativos para la inducción de reglas a partir de datos empíricos. Un árbol de decisión óptimo se define entonces como aquel que explica la mayor parte de los datos mientras minimiza el número de niveles (o «preguntas»).​ Se han ideado diversos algoritmos para generar dichos árboles óptimos, tales como ID3/4/5,​ CLS, ASSISTANT y CART.
+
+
+== Ventajas y desventajas ==
+Entre las herramientas de soporte a la decisión, los árboles de decisión (y los diagramas de influencia) presentan varias ventajas. Los árboles de decisión:
+- Son sencillos de entender e interpretar. Las personas son capaces de asimilar los modelos de árboles de decisión tras una breve explicación.
+- Tienen valor incluso con escasos datos cuantitativos. Se pueden extraer conclusiones importantes a partir de descripciones de expertos sobre una situación (sus alternativas, probabilidades y costos) y sus preferencias sobre los resultados.
+- Ayudan a determinar los peores, mejores y esperados valores para diferentes escenarios.
+- Utilizan un modelo de caja blanca. El resultado proporcionado por el modelo se fundamenta directamente en condiciones explicables.
+- Pueden combinarse con otras técnicas de toma de decisiones.
+- Permiten considerar la actuación de más de un decisor.
+Desventajas de los árboles de decisión:
+- Son inestables, lo que significa que un pequeño cambio en los datos puede traducirse en una modificación considerable en la estructura del árbol de decisión óptimo.
+- Suelen ser relativamente inexactos. Muchos otros métodos predictivos ofrecen un mejor rendimiento frente a datos similares. Esto puede corregirse sustituyendo un único árbol de decisión por un bosque aleatorio (Random forest), aunque este último no es tan fácil de interpretar como un único árbol de decisión.
+- Para datos que incluyen variables categóricas con distinto número de niveles, la ganancia de información en los árboles de decisión se encuentra sesgada a favor de los atributos con más niveles.​
+- Los cálculos pueden volverse sumamente complejos, sobre todo si hay muchos valores inciertos o si varios desenlaces están interconectados.
+
+
+== Optimización de un árbol de decisión ==
+Conviene tener presentes varios factores a la hora de mejorar la exactitud del clasificador por árbol de decisión. A continuación se presentan algunas optimizaciones posibles para asegurar que el modelo formulado tome la decisión o clasificación adecuada. Cabe destacar que estas pautas no son las únicas a considerar, sino solo algunas de ellas.
+
+
+=== Aumento del número de niveles del árbol ===
+La exactitud del árbol de decisión puede variar en función de su profundidad. En muchos casos, las hojas del árbol son nodos puros.​ Cuando un nodo es puro, significa que la totalidad de los datos en ese nodo pertenece a una sola clase.​ Por ejemplo, si las clases en el conjunto de datos son Cáncer y No cáncer, un nodo hoja se considera puro cuando todas las muestras contenidas forman parte de una sola clase (cáncer o no cáncer). No obstante, un árbol más profundo no siempre es mejor al momento de optimizarlo. Un árbol con mayor profundidad puede impactar negativamente en el tiempo de ejecución. Si se emplea un determinado algoritmo de clasificación, una mayor profundidad puede implicar que el tiempo de ejecución de dicho algoritmo sea significativamente más lento. También existe la posibilidad de que el propio algoritmo constructor del árbol se ralentice drásticamente conforme se profundiza. Asimismo, si el algoritmo constructor particiona nodos que ya son puros, se puede experimentar un deterioro en la exactitud global del clasificador.
+A medida que la profundidad aumenta, el sesgo disminuye y la varianza se incrementa, de acuerdo con el fenómeno del compromiso sesgo-varianza.​ En ocasiones, profundizar en el árbol puede provocar una disminución de la exactitud global, por lo que resulta esencial experimentar modificando la profundidad y seleccionar aquella que produzca los mejores resultados. Esta inestabilidad se atribuye a la estructura jerárquica intrínseca que conforma un árbol: los nodos menos profundos pueden propagar errores hacia los nodos descendientes, debilitando la exactitud del modelo.​
+En resumen, considérense los puntos siguientes definiendo $D$ como la profundidad del árbol:
+Ventajas posibles de incrementar $D$:
+- Aumento de la exactitud del modelo de clasificación del árbol de decisión.
+Desventajas posibles de incrementar $D$:
+- Mayor tiempo de cómputo en ejecución.
+- Optimización más lenta del árbol.
+- Disminución en la exactitud (por sobreajuste).
+La posibilidad de contrastar las diferencias en los resultados de clasificación al variar $D$ es fundamental. Se debe poder modificar y verificar con facilidad las variables que puedan incidir en la exactitud y fiabilidad del modelo.
+
+
+=== Elección de las funciones de división de nodos ===
+La función empleada para dividir los nodos puede repercutir de manera directa en la mejora de la exactitud del árbol de decisión. Por ejemplo, utilizar la ganancia de información puede arrojar mejores resultados que emplear la función phi ($\Phi$). La función phi se define como una medida de la «bondad» de una división candidata en un nodo del árbol. Por su parte, la ganancia de información mide la «reducción en la entropía». A continuación, se ilustran dos árboles: uno construido con la función phi para dividir los nodos y otro utilizando la ganancia de información.
+Principales ventajas y desventajas de la ganancia de información y de la función phi:
+- Un inconveniente importante de la ganancia de información es que el atributo escogido para el siguiente nodo del árbol suele tender a favorecer variables con mayor número de valores únicos.​
+- Una ventaja de la ganancia de información es que suele seleccionar los rasgos de mayor impacto en las cercanías de la raíz del árbol, resultando una métrica muy adecuada para determinar la relevancia de los atributos.
+- La función phi es asimismo una métrica útil para determinar la relevancia de ciertas variables a partir de su «bondad».
+Fórmula de la función de ganancia de información: establece que la ganancia de información es la entropía del nodo $t$ menos la entropía asociada a la división candidata $s$ en el nodo $t$:
+
+Igain(s)=H(t)−H(s,t)
+Fórmula de la función phi: se maximiza cuando la característica seleccionada fragmenta las muestras de forma homogénea y equilibrada entre las ramas resultantes:
+
+Φ(s,t)=(2⋅PL⋅PR)⋅Q(s|t)
+Fijando $D = 3$ como la profundidad del árbol a construir, considérese el siguiente conjunto de datos con muestras de cáncer y no cáncer, junto con las mutaciones que cada una posee o no. Si una muestra presenta la mutación, resulta positiva y se representa con un uno (1); si carece de ella, resulta negativa y se representa con un cero (0).
+En resumen, C indica cáncer y NC no cáncer. La letra M identifica una mutación; si una muestra posee dicha mutación figura en la tabla con un 1, y en caso contrario con 0:
+
+A partir de estas fórmulas es posible calcular los valores de la función phi y de la ganancia de información para cada mutación $M$ en el conjunto de datos. Una vez calculados todos los valores, se genera el árbol. Lo primero por hacer es seleccionar el nodo raíz. Tanto en la ganancia de información como en la función phi se considera óptima la partición que produzca el mayor valor para la métrica respectiva. Asumiendo que M1 presenta el valor más alto en la función phi y M4 el mayor en la ganancia de información, M1 será la raíz del árbol por función phi y M4 la del árbol por ganancia de información.
+
+Una vez determinado el nodo raíz, las muestras se dividen en dos grupos en función de si resultan positivas o negativas para dicha mutación (grupos A y B). Por ejemplo, si se emplea M1 para dividir las muestras en la raíz, se obtienen las muestras NC2 y C2 en el grupo A, y el resto (NC4, NC3, NC1, C1) en el grupo B.
+Prescindiendo de la mutación elegida en la raíz, se procede a situar las siguientes mejores características con mayor valor en los nodos hijos izquierdo y derecho. Tras fijar la raíz y los dos nodos hijos para una profundidad de $D = 3$, se añaden los nodos hoja finales. Las hojas representarán la decisión de clasificación final emitida por el modelo según las mutaciones que presente cada caso. El árbol de la izquierda es el obtenido empleando ganancia de información y el de la derecha el generado mediante la función phi.
+
+Evaluando los resultados de clasificación de ambos árboles mediante una matriz de confusión:
+Matriz de confusión (ganancia de información):
+
+Matriz de confusión (función phi):
+
+Ambos árboles presentan resultados equivalentes al calcular la exactitud. Al clasificar las muestras con el modelo basado en ganancia de información se obtiene un verdadero positivo, un falso positivo, cero falsos negativos y cuatro verdaderos negativos. Para el modelo basado en la función phi se obtienen dos verdaderos positivos, cero falsos positivos, un falso negativo y tres verdaderos negativos. El siguiente paso consiste en evaluar la eficacia del árbol a través de las métricas clave descritas en la sección posterior.
+
+
+=== Otras técnicas ===
+La optimización de un árbol de decisión no concluye aquí. Existen numerosas técnicas complementarias, como entrenar el clasificador a partir de un conjunto remuestreado mediante bootstrapping. Esto permite atenuar el sesgo derivado de evaluar el modelo con los mismos datos empleados en su construcción. Del mismo modo, recurrir al potencial de los bosques aleatorios (Random forest) incrementa notablemente la exactitud general: este método genera predicciones a través de múltiples árboles de decisión y combina sus votos para emitir la clasificación definitiva.
+
+
+== Evaluación de un árbol de decisión ==
+Resulta fundamental conocer los indicadores cuantitativos para evaluar árboles de decisión. Entre las principales métricas figuran la exactitud, sensibilidad, especificidad, precisión, tasa de falsos negativos (tasa de omisión o fallo), la tasa de falsos descubrimientos y la tasa de falsa omisión. Todas estas medidas se deducen a partir del recuento de verdaderos positivos, falsos positivos, verdaderos negativos y falsos negativos obtenidos al procesar las muestras con el clasificador, y pueden plasmarse en una matriz de confusión. Cada una de ellas describe un aspecto particular sobre el rendimiento del modelo; por ejemplo, una baja sensibilidad acompañada de una alta especificidad evidencia que el clasificador presenta dificultades para identificar adecuadamente las muestras con cáncer frente a las sanas.
+Considérese la siguiente matriz de confusión:
+
+A continuación se calculan los valores de exactitud, sensibilidad, especificidad, precisión, tasa de falsos negativos, tasa de falsos descubrimientos y tasa de falsa omisión:
+Exactitud (accuracy):
+Exactitud=VP+VNVP+VN+FP+FN
+=11+105162=71,60%
+Sensibilidad (TPR – tasa de verdaderos positivos):​
+TPR=VPVP+FN
+=1111+45=19,64%
+Especificidad (TNR – tasa de verdaderos negativos):
+TNR=VNVN+FP
+=105105+1=99,06%
+Precisión (PPV – valor predictivo positivo):
+PPV=VPVP+FP
+=1111+1=91,66%
+Tasa de falsos negativos (FNR):
+FNR=FNFN+VP
+=4545+11=80,35%
+Tasa de falsos descubrimientos (FDR):
+FDR=FPFP+VP
+=11+11=8,30%
+Tasa de falsa omisión (FOR):
+FOR=FNFN+VN
+=4545+105=30,00%
+Una vez calculadas las métricas es posible formular conclusiones sobre el rendimiento del clasificador. La exactitud alcanzada (71,60%) representa un punto de partida aceptable, aunque perfectible. La sensibilidad de apenas 19,64% refleja que la gran mayoría de los casos reales de cáncer no fueron reconocidos por el modelo, a pesar de exhibir una especificidad del 99,06% sobre las muestras sin la enfermedad. En este tipo de contextos resulta indispensable hallar un equilibrio entre sensibilidad y especificidad, siendo conveniente ajustar umbrales para aumentar la sensibilidad aun a expensas de tolerar una leve caída en la especificidad.​
+
+
+== Véase también ==
+Diagrama de decisión binario
+Boosting
+Finanzas corporativas (aplicación de la técnica en valuaciones de flexibilidad)
+Matriz de decisión
+
+
+== Referencias ==
+
+
+== Enlaces externos ==
+ Wikimedia Commons alberga una categoría multimedia sobre Árbol de decisión.
+Tutoriales y ejemplos detallados sobre árboles de decisión
+Galería de árboles de decisión de ejemplo

@@ -1,0 +1,18 @@
+{
+  "vocab_size": 16000,
+  "context": 256,
+  "tokens_totales": 519266,
+  "bloques": {
+    "valid": 101,
+    "test": 101,
+    "train": 1826
+  },
+  "tokens_especiales": {
+    "pad": 0,
+    "unk": 1,
+    "bos": 2,
+    "eos": 3
+  },
+  "tokenizer": "data/tokenizer/tokenizer.json",
+  "seed": 42
+}

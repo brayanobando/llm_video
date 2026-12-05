@@ -1,0 +1,107 @@
+Stockfish es un motor de ajedrez libre y de código abierto multiplataforma, compatible con el protocolo UCI (Universal Chess Interface) y distribuido bajo la licencia GNU GPLv3. Fue iniciado en noviembre de 2008 por el programador italiano Marco Costalba a partir del código fuente de Glaurung, un motor previo creado por el noruego Tord Romstad, a quienes se sumaron posteriormente Joona Kiiski y Gary Linscott junto con una comunidad global de colaboradores.​
+Desde mediados de la década de 2010, Stockfish encabeza de forma consistente las principales listas de clasificación de ajedrez por computadora —como CCRL y CEGT— con una puntuación Elo superior a los 3600 puntos, muy por encima del rendimiento humano de élite.​ Ha ganado en diecinueve ocasiones la superfinal del Top Chess Engine Championship (TCEC), considerado el campeonato mundial no oficial de motores de ajedrez, así como la mayoría de ediciones del Computer Chess Championship (CCC) organizado por Chess.com.​​
+Históricamente basado en la búsqueda alfa-beta clásica y heurísticas programadas manualmente, en septiembre de 2020 (versión 12) incorporó una evaluación mediante redes neuronales actualizables eficientemente (NNUE), tecnología que en 2023 (versión 16) reemplazó por completo a la evaluación tradicional.​​ Debido a su carácter libre y a su fuerza de juego, es el motor de análisis integrado por defecto en plataformas en línea como Lichess y Chess.com, además de ser la herramienta estándar de preparación teórica para grandes maestros.
+
+
+== Etimología ==
+El nombre «Stockfish» (término inglés para el stoccafisso o pez palo, bacalao curado al aire sin sal) fue elegido por Tord Romstad en alusión directa a la nacionalidad de sus dos primeros autores: según explicó el propio Romstad, el motor fue «producido en Noruega y cocinado en Italia», dado que Noruega es el principal productor mundial de bacalao seco y la gastronomía italiana su mayor importadora.​
+
+
+== Historia y desarrollo ==
+
+
+=== Orígenes en Glaurung y primeras versiones (2004-2012) ===
+El antecedente directo de Stockfish es Glaurung, un motor de código abierto distribuido bajo licencia GPL que el programador noruego Tord Romstad comenzó a desarrollar en 2004.​ En noviembre de 2008, el ingeniero italiano Marco Costalba tomó como base la versión 2.1 de Glaurung para introducir diversas optimizaciones en la búsqueda y en la evaluación posicional, publicando el resultado el 2 de noviembre de 2008 bajo el nombre de Stockfish 1.0.​
+Poco después del lanzamiento inicial, Romstad decidió abandonar el desarrollo independiente de Glaurung para integrarse en el nuevo proyecto junto a Costalba y al programador finlandés Joona Kiiski.​ En 2011 se lanzó Stockfish 2.0, que consolidó al programa entre los cuatro motores más fuertes del mundo, compitiendo directamente contra programas comerciales como Rybka, Houdini y Komodo.
+
+
+=== Creación de Fishtest (2013-2019) ===
+En 2013, el desarrollador canadiense Gary Linscott se unió al equipo principal y diseñó Fishtest, una infraestructura de computación distribuida destinada a verificar empíricamente cada modificación propuesta en el código fuente.​ A través de Fishtest, cientos de voluntarios ceden capacidad de procesamiento de sus ordenadores para disputar decenas de miles de partidas de prueba por cada parche candidato, aplicando el test estadístico secuencial de razón de probabilidad (SPRT) para aceptar únicamente aquellos cambios que demuestren una ganancia real de fuerza Elo.​
+Gracias a esta metodología de pruebas masivas, Stockfish experimentó un progreso sostenido y obtuvo en mayo de 2014 su primer título en la sexta temporada del Top Chess Engine Championship (TCEC), derrotando a Komodo en la superfinal.​ En junio de 2018, tras el lanzamiento de Stockfish 9 y la optimización de sus algoritmos de reducción de movimientos tardíos (LMR), el motor encadenó cinco títulos casi consecutivos en las temporadas 11, 12, 13, 14 y 16 del TCEC.​
+
+
+=== Transición a redes neuronales NNUE (2020-presente) ===
+Hasta 2020, la función de evaluación de Stockfish dependía exclusivamente de heurísticas programadas a mano (Handcrafted Evaluation o HCE) por expertos humanos. En 2018, el investigador japonés Yu Nasu introdujo para el juego del shōgi la arquitectura NNUE (Efficiently Updatable Neural Network), una red neuronal ligera diseñada para ejecutarse de forma eficiente en la CPU mediante instrucciones vectoriales (AVX2, AVX-512 o ARM NEON) sin requerir procesadores gráficos (GPU).​
+En el verano de 2020, el programador Hisayori Noda (Nodchip) adaptó la arquitectura NNUE de YaneuraOu a Stockfish. Tras su integración en Fishtest, el proyecto lanzó Stockfish 12 el 2 de septiembre de 2020, logrando un salto histórico de más de 100 puntos Elo respecto a Stockfish 11.​
+En las versiones posteriores, la arquitectura neuronal fue desplazando progresivamente al código clásico:
+
+Stockfish 14 (julio de 2021) amplió la topología de la red en colaboración con el equipo de Leela Chess Zero para el entrenamiento con datos de alta calidad.​
+Stockfish 16 (junio de 2023) eliminó definitivamente la función de evaluación clásica (HCE), pasando a ser un motor puramente neuronal en su evaluación estática.​
+Stockfish 16.1 (febrero de 2024) y Stockfish 17 (septiembre de 2024) implementaron temporalmente una arquitectura dual-NNUE, combinando una red principal de gran tamaño con una red secundaria más pequeña y rápida para posiciones con ventaja material clara.​
+Stockfish 18 (enero de 2026) introdujo la arquitectura SFNNv10 —cuya capa de entrada incorporó características explícitas de amenazas (Threat Inputs)—, memoria compartida entre procesos para los pesos de red y mejoras en la detección de fortalezas mediante historiales de corrección (Correction History).​
+Stockfish 19 (septiembre de 2026) estrenó la arquitectura SFNNv16 con características de pares de peones y entrenamiento consciente de la cuantización (Quantization-Aware Training, QAT) sobre cientos de miles de millones de posiciones reevaluadas con redes de Leela Chess Zero, retirando la red neuronal secundaria introducida en la versión 16.1 y logrando una mejora de hasta 44 puntos Elo respecto a su predecesor. Asimismo, adoptó binarios universales con autodetección de instrucciones de CPU y añadió soporte nativo para RISC-V y LoongArch.​
+
+
+== Características técnicas ==
+
+
+=== Algoritmo de búsqueda ===
+A diferencia de motores como AlphaZero o Leela Chess Zero, que emplean el algoritmo de búsqueda de árbol Monte Carlo (MCTS), Stockfish utiliza una búsqueda en árbol basada en poda alfa-beta con variación principal (Principal Variation Search, PVS) altamente selectiva.​ Entre sus principales técnicas de reducción y poda se encuentran:
+
+Reducción de movimientos tardíos (LMR): explora a menor profundidad las jugadas que la ordenación previa considera menos prometedoras, rebuscando a profundidad completa solo si superan el valor alfa esperado.
+Poda de movimiento nulo (Null Move Pruning): descarta subárboles enteros cuando, incluso cediendo el turno al rival, la posición sigue siendo claramente ventajosa.
+Paralelismo Lazy SMP: desde Stockfish 7 (2016), sustituyó el antiguo algoritmo YBWC (Young Brothers Wait Concept) por un esquema de multiprocesamiento simétrico compartido (Lazy SMP), en el que múltiples hilos de ejecución exploran la misma posición de forma asíncrona compartiendo únicamente la tabla de transposición (hash table), lo que le permite escalar eficientemente en procesadores de cientos de núcleos.​
+
+
+=== Evaluación y tablas de finales ===
+Desde la versión 16, la evaluación de cada nodo recae íntegramente en redes NNUE entrenadas sobre cientos de miles de millones de posiciones.​​ Como la estructura de peones y piezas cambia de forma incremental entre una jugada y la siguiente, el acumulador de la primera capa oculta de la red solo actualiza las entradas correspondientes a las piezas movidas, permitiendo a Stockfish evaluar decenas o cientos de millones de nodos por segundo en una CPU.​
+Asimismo, Stockfish soporta nativamente tablas de finales comprimidas en formato Syzygy (de hasta 7 piezas), desarrolladas por Ronald de Man, las cuales le permiten jugar de forma matemáticamente perfecta en cuanto la partida alcanza una posición indexada.​ También es totalmente compatible con el ajedrez aleatorio de Fischer (Chess960 / FRC).
+
+
+== Palmarés en competiciones de motores ==
+
+
+=== Top Chess Engine Championship (TCEC) ===
+Stockfish es el motor más laureado en la historia del Top Chess Engine Championship (TCEC). Desde su primera clasificación para la superfinal en la cuarta temporada (2013) hasta la vigésima novena temporada (2026), ha disputado 25 de las 26 superfinales celebradas (ausentándose únicamente en la temporada 10, en la que finalizó tercero en la División Premier), con un balance de 19 títulos de Gran Campeón y 6 subcampeonatos, incluyendo una racha de doce títulos consecutivos desde la temporada 18 (2020) hasta la 29 (2026).​​
+
+Además de las ligas principales, Stockfish domina los torneos paralelos organizados por el TCEC:​
+
+TCEC Cup (eliminatoria directa entre 32 motores): ganador de 12 de las 16 ediciones celebradas entre 2018 y 2026 (ediciones 1, 4, 5, 7, 8, 9, 10, 12, 13, 14, 15 y 16).
+TCEC Swiss (sistema suizo): ganador de 6 de las 10 ediciones disputadas entre 2021 y 2026 (ediciones 3, 4, 5, 8, 9 y 10).
+TCEC FRC / FRD (ajedrez aleatorio de Fischer y doble aleatorio): campeón de las ediciones FRC 1 (2019) y FRC 2 (2020), así como de las cuatro primeras ediciones de formato doble aleatorio FRD 1 a FRD 4 (2023-2025).
+
+
+=== Computer Chess Championship (CCC) ===
+En agosto de 2018, la plataforma Chess.com inauguró el Computer Chess Championship (CCC), un circuito permanente de torneos entre motores con controles de tiempo Bullet, Blitz, Rapid y clásico. Stockfish se adjudicó el torneo inaugural, CCC 1: Rapid Rumble (octubre de 2018), derrotando en la final de 200 partidas a Houdini por 120-80.​
+Tras alternar victorias con Leela Chess Zero y Leelenstein durante las temporadas de 2019 y principios de 2020 (como su triunfo en CCC 9: The Gauntlet),​ la adopción de redes NNUE a finales de 2020 le permitió imponerse de manera casi ininterrumpida en las finales de todas las modalidades de velocidad frente a Leela Chess Zero, Komodo Dragon y, a partir de 2023, frente al motor Torch (desarrollado con el respaldo de Chess.com), adjudicándose entre 2025 y 2026 los campeonatos principales de las temporadas CCC 24 y CCC 25 en las categorías *Bullet*, *Blitz* y *Rapid*, además de la *CCC Classical Cup 4*.
+
+
+== Encuentros notables ==
+
+
+=== Stockfish contra Hikaru Nakamura (2014) ===
+En agosto de 2014 se organizó un encuentro de exhibición a cuatro partidas en St. Louis entre una versión anterior de Stockfish (ejecutándose en un ordenador de sobremesa y sin uso de libros de aperturas ni tablas de finales) y el Gran Maestro estadounidense Hikaru Nakamura (entonces número 5 del mundo con 2787 puntos Elo), con el objetivo de medir la resistencia humana recibiendo ventajas.​ En las dos primeras partidas Nakamura dispuso de la ayuda de una versión antigua de Rybka, logrando unas tablas y sufriendo una derrota; en las dos siguientes recibió un peón de ventaja sin asistencia informática, firmando unas tablas y perdiendo la última partida, para un marcador final de 3-1 a favor de Stockfish.​
+
+
+=== Encuentros contra AlphaZero (2017-2018) ===
+El 4 de diciembre de 2017, Google DeepMind anunció que su sistema experimental AlphaZero, basado en aprendizaje por refuerzo y redes neuronales profundas ejecutadas en procesadores tensoriales (TPU), había derrotado a Stockfish 8 (versión de 2016) en un encuentro privado de 100 partidas con un marcador de 28 victorias, 72 tablas y ninguna derrota.​
+Aunque el hito tuvo una gran repercusión mediática, diversos desarrolladores y grandes maestros señalaron limitaciones metodológicas en el encuentro inicial: Stockfish 8 competía sin libro de aperturas, con un tiempo fijo de un minuto por jugada (lo que impedía gestionar el reloj en posiciones críticas), con solo 1 GB de memoria hash para 64 hilos de CPU y en una versión que ya tenía un año de antigüedad.​ En diciembre de 2018, DeepMind publicó los resultados definitivos en la revista Science tras repetir las pruebas en un nuevo encuentro de 1000 partidas con control de tiempo flexible (3 horas más 15 segundos de incremento), libros de aperturas y partidas de ajedrez aleatorio de Fischer; AlphaZero volvió a imponerse, aunque con un margen más estrecho (+155 −6 =839).​
+El impacto de AlphaZero impulsó la creación del proyecto libre Leela Chess Zero (Lc0) y aceleró la investigación que desembocó en la adopción de redes NNUE por parte de Stockfish en 2020, con las que el motor superó ampliamente la fuerza estimada del AlphaZero original.​
+
+
+== Litigio con ChessBase por la licencia GPLv3 ==
+Al distribuirse bajo la licencia GNU GPLv3, cualquier software derivado de Stockfish debe publicar su código fuente completo y mantener la misma licencia libre. En febrero de 2021, la empresa alemana ChessBase lanzó comercialmente Fat Fritz 2, promocionándolo como un nuevo motor neuronal; sin embargo, los desarrolladores de Stockfish demostraron que se trataba de una versión ligeramente modificada de Stockfish con un archivo de pesos NNUE distinto, comercializada sin cumplir las obligaciones de atribución y distribución de código de la licencia GPLv3.​ Poco después se verificó asimismo que Houdini 6, también distribuido por ChessBase, contenía código derivado de Stockfish sin declarar.​
+En julio de 2021, Tord Romstad y Stéphane Nicolet presentaron una demanda contra ChessBase ante el Tribunal Regional de Múnich I (Az. 42 O 9765/21) para exigir la revocación de su licencia de distribución.​​ En noviembre de 2022, ambas partes alcanzaron un acuerdo judicial vinculante: ChessBase reconoció las infracciones, retiró del mercado Fat Fritz 2 y Houdini 6, se comprometió a no reclamar derechos propietarios sobre redes neuronales entrenadas con código de Stockfish y estableció mecanismos de verificación para garantizar el cumplimiento futuro de la licencia GPLv3.​
+
+
+== Historial de versiones principales ==
+
+
+== Derivados y plataformas ==
+Gracias a su código abierto, Stockfish ha sido compilado a WebAssembly y JavaScript (mediante proyectos como stockfish.js), lo que permite ejecutar el motor directamente en el navegador web del usuario en servidores como Lichess y Chess.com.​ Asimismo, su código base ha dado origen a múltiples bifurcaciones especializadas, entre las que destacan Fairy-Stockfish (adaptado para variantes del ajedrez como shōgi, xiangqi o crazyhouse) y YaneuraOu.
+
+
+== Véase también ==
+Motor de ajedrez
+Leela Chess Zero
+AlphaZero
+Top Chess Engine Championship
+
+
+== Referencias ==
+
+
+== Enlaces externos ==
+Sitio web oficial de Stockfish (en inglés)
+Repositorio oficial en GitHub
+Plataforma de pruebas distribuidas Fishtest
