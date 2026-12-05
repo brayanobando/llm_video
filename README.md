@@ -15,6 +15,11 @@ y los modelos ya entrenados vienen incluidos: puedes **descargar, instalar y con
 
 En el video se construye este LLM paso a paso, desde la carpeta vacía hasta el chat.
 
+## 🤗 Modelo en Hugging Face
+
+El asistente y el modelo base también están publicados en **<https://huggingface.co/brayan270/LLMHISTORIADELAIA>**,
+con un chat de terminal (`chat.py`) para probarlos sin clonar este repositorio.
+
 ---
 
 ## Contenido
